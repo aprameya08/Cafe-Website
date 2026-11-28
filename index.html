@@ -1866,7 +1866,7 @@
 <style>
 #genieFollower,.barista-companion{display:none!important}
 #barista3dFollower{position:fixed;left:0;top:0;width:180px;height:245px;z-index:106;pointer-events:none;transform:translate3d(70vw,35vh,0);will-change:transform;filter:drop-shadow(0 16px 20px #0007)}
-#barista3dCanvas{width:100%;height:100%;display:block;pointer-events:none}
+#barista3dCanvas{width:100%;height:100%;display:block;pointer-events:none; -webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 65%,rgba(0,0,0,.94) 76%,rgba(0,0,0,.5) 89%,transparent 100%);mask-image:linear-gradient(to bottom,#000 0%,#000 65%,rgba(0,0,0,.94) 76%,rgba(0,0,0,.5) 89%,transparent 100%)}
 #barista3dButton{position:absolute;inset:0;border:0;background:transparent;pointer-events:auto;cursor:pointer}
 #barista3dPanel{position:fixed;right:20px;bottom:20px;z-index:116;width:min(300px,calc(100vw - 40px));background:#20130ef2;border:1px solid #c18a52;border-radius:18px;padding:20px;box-shadow:0 20px 55px #0009}
 #barista3dPanel[hidden]{display:none}#barista3dPanel a{color:#eab968}
@@ -3467,15 +3467,26 @@ import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 const holder=document.getElementById('barista3dFollower'),canvas=document.getElementById('barista3dCanvas');
 const renderer=new THREE.WebGLRenderer({canvas,alpha:true,antialias:true,powerPreference:'low-power'});
 renderer.setPixelRatio(Math.min(devicePixelRatio,1.25));renderer.outputColorSpace=THREE.SRGBColorSpace;
-const scene=new THREE.Scene(),camera=new THREE.PerspectiveCamera(34,180/245,.1,100);camera.position.set(0,0,3.1);camera.lookAt(0,0,0);
+const scene=new THREE.Scene(),camera=new THREE.PerspectiveCamera(34,180/245,.1,100);camera.position.set(0,0,4.8);camera.lookAt(0,0,0);
 scene.add(new THREE.HemisphereLight(0xffe4c2,0x54301d,2.6));const key=new THREE.DirectionalLight(0xffe5bb,2.5);key.position.set(-3,6,5);scene.add(key);
 let model=null;new GLTFLoader().load('assets/barista-3d.glb',g=>{
   model=g.scene;
   const bounds=new THREE.Box3().setFromObject(model);
   const center=bounds.getCenter(new THREE.Vector3());
   const size=bounds.getSize(new THREE.Vector3());
-  model.position.sub(center);
-  model.scale.setScalar(2.25/Math.max(size.x,size.y,size.z));
+  // Apply the same normalization factor to both scale and translation.
+  // Previously the mesh was translated by an unscaled center, causing camera cropping.
+  const fitScale=2.05/Math.max(size.x,size.y,size.z);
+  model.scale.setScalar(fitScale);
+  model.position.copy(center).multiplyScalar(-fitScale);
+  // Camera framing is based on actual normalized dimensions, not a guessed distance.
+  const normalizedHeight=size.y*fitScale;
+  const normalizedWidth=size.x*fitScale;
+  const halfFov=THREE.MathUtils.degToRad(camera.fov*.5);
+  const aspect=holder.clientWidth/Math.max(1,holder.clientHeight);
+  const distance=Math.max(normalizedHeight/(2*Math.tan(halfFov)),normalizedWidth/(2*Math.tan(halfFov)*aspect))*1.36;
+  camera.position.set(0,0,Math.max(distance,3.7));
+  camera.lookAt(0,0,0);
   model.traverse(obj=>{if(obj.isMesh){obj.frustumCulled=false;const materials=Array.isArray(obj.material)?obj.material:[obj.material];materials.forEach(m=>{if(m&&m.isMeshStandardMaterial){m.metalness=0;m.roughness=Math.max(.72,m.roughness||0);m.needsUpdate=true;}})}});
   const pivot=new THREE.Group();pivot.add(model);scene.add(pivot);model=pivot;
 },undefined,e=>console.warn('3D model failed to load',e));
