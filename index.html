@@ -3469,7 +3469,9 @@ const renderer=new THREE.WebGLRenderer({canvas,alpha:true,antialias:true,powerPr
 renderer.setPixelRatio(Math.min(devicePixelRatio,1.25));renderer.outputColorSpace=THREE.SRGBColorSpace;
 const scene=new THREE.Scene(),camera=new THREE.PerspectiveCamera(34,180/245,.1,100);camera.position.set(0,0,4.8);camera.lookAt(0,0,0);
 scene.add(new THREE.HemisphereLight(0xffe4c2,0x54301d,2.6));const key=new THREE.DirectionalLight(0xffe5bb,2.5);key.position.set(-3,6,5);scene.add(key);
-let model=null;new GLTFLoader().load('assets/barista-3d.glb',g=>{
+let model=null, blinkTargets=[], blinkClock=0, nextBlink=2.4, blinkActive=false, gestureTime=0, gestureKind=0;
+const ease=(a,b,t)=>a+(b-a)*t;
+new GLTFLoader().load('assets/barista-3d.glb',g=>{
   model=g.scene;
   const bounds=new THREE.Box3().setFromObject(model);
   const center=bounds.getCenter(new THREE.Vector3());
@@ -3488,15 +3490,39 @@ let model=null;new GLTFLoader().load('assets/barista-3d.glb',g=>{
   camera.position.set(0,0,Math.max(distance,3.7));
   camera.lookAt(0,0,0);
   model.traverse(obj=>{if(obj.isMesh){obj.frustumCulled=false;const materials=Array.isArray(obj.material)?obj.material:[obj.material];materials.forEach(m=>{if(m&&m.isMeshStandardMaterial){m.metalness=0;m.roughness=Math.max(.72,m.roughness||0);m.needsUpdate=true;}})}});
+  // Detect genuine facial blendshapes if this GLB supplies them. Do not fake eyelids on a merged mesh.
+  model.traverse(obj=>{if(obj.isMesh && obj.morphTargetDictionary && obj.morphTargetInfluences){
+    Object.keys(obj.morphTargetDictionary).forEach(name=>{if(/blink|eyeclose|eyesclosed|eye_close/i.test(name)) blinkTargets.push({mesh:obj,index:obj.morphTargetDictionary[name]});});
+  }});
   const pivot=new THREE.Group();pivot.add(model);scene.add(pivot);model=pivot;
+  if(!blinkTargets.length) console.info('This GLB has no blink blendshape; facial blinking requires a rigged/morph-target model.');
 },undefined,e=>console.warn('3D model failed to load',e));
 let x=innerWidth*.79,y=innerHeight*.55,tx=x,ty=y,lastX=x,angle=0,targetAngle=0,last=performance.now();
 addEventListener('pointermove',e=>{tx=Math.max(90,Math.min(innerWidth-90,e.clientX+105));ty=Math.max(110,Math.min(innerHeight-100,e.clientY+65));const dx=e.clientX-lastX;if(Math.abs(dx)>5)targetAngle=THREE.MathUtils.clamp(targetAngle+dx*.003,-.9,.9);lastX=e.clientX},{passive:true});
-const panel=document.getElementById('barista3dPanel');document.getElementById('barista3dButton').onclick=()=>panel.hidden=!panel.hidden;document.getElementById('barista3dClose').onclick=()=>panel.hidden=true;
+const panel=document.getElementById('barista3dPanel');document.getElementById('barista3dButton').onclick=()=>{panel.hidden=!panel.hidden;gestureTime=1.15;gestureKind=1;};document.getElementById('barista3dClose').onclick=()=>panel.hidden=true;
 const resize=()=>{const w=holder.clientWidth,h=holder.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()};addEventListener('resize',resize);resize();
-let frame=0;function animate(now){requestAnimationFrame(animate);if(document.hidden)return;const dt=Math.min((now-last)/1000,.05);last=now;
+// Friendly non-invasive gestures: tap to greet, occasional curious nod, idle breathing.
+let lastGesture=performance.now(), motionEnergy=0;
+function animate(now){requestAnimationFrame(animate);if(document.hidden)return;const dt=Math.min((now-last)/1000,.05);last=now;
 x+=(tx-x)*Math.min(1,dt*5);y+=(ty-y)*Math.min(1,dt*5);holder.style.transform=`translate3d(${x-holder.clientWidth/2}px,${y-holder.clientHeight/2}px,0)`;
-if(model){angle+=(targetAngle-angle)*Math.min(1,dt*4);model.rotation.y=angle;model.rotation.z=Math.sin(now*.0015)*.035;model.position.y=Math.sin(now*.002)*.055;}
+if(model){
+  const t=now*.001;
+  angle+=(targetAngle-angle)*(1-Math.exp(-3.4*dt));
+  gestureTime=Math.max(0,gestureTime-dt);
+  if(now-lastGesture>11000 && gestureTime===0){gestureTime=1.25;gestureKind=2;lastGesture=now;}
+  const g=gestureTime>0?Math.sin(Math.PI*(1-gestureTime/(gestureKind===1?1.15:1.25))):0;
+  const nod=gestureKind===1?g*.14:g*.065;
+  model.rotation.y=angle+g*(gestureKind===1?.17:-.08);
+  model.rotation.x=nod+Math.sin(t*1.1)*.012;
+  model.rotation.z=Math.sin(t*1.45)*.028+g*(gestureKind===1?-.11:.055);
+  model.position.y=Math.sin(t*1.7)*.043+g*.075;
+  const breathing=1+Math.sin(t*1.9)*.005;
+  model.scale.set(breathing,breathing,breathing);
+  // Real eyelid animation is applied only when the source GLB includes eye blendshapes.
+  blinkClock+=dt;
+  if(blinkClock>nextBlink){blinkActive=true;blinkClock=0;nextBlink=2.6+Math.random()*3.4;}
+  if(blinkActive){const blink=Math.sin(Math.min(1,blinkClock/.18)*Math.PI);blinkTargets.forEach(({mesh,index})=>mesh.morphTargetInfluences[index]=blink);if(blinkClock>=.18){blinkActive=false;blinkTargets.forEach(({mesh,index})=>mesh.morphTargetInfluences[index]=0);}}
+}
 renderer.render(scene,camera)}requestAnimationFrame(animate);
 </script></body>
 </html>
