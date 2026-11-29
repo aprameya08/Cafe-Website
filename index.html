@@ -1879,6 +1879,17 @@
 #barista3dFollower.guide-home .guide-hint{bottom:3%}
 @media(max-width:760px){#barista3dFollower.guide-home{right:0!important;bottom:14px!important;width:145px!important;height:205px!important;opacity:.92}#barista3dPanel{bottom:175px;right:12px}#barista3dFollower:not(.guide-home){width:94px!important;height:130px!important;right:8px!important;bottom:8px!important}}
 @media(prefers-reduced-motion:reduce){#barista3dFollower{transition:none!important}}
+
+
+/* STUDIO UPGRADE */
+.menu-grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:22px}
+.card-perspective{height:445px}.card-face{border-radius:22px;background:#1d1410;border-color:#72503666}.card-art{height:195px;flex-shrink:0}.menu-photo{width:100%;height:100%;object-fit:cover;display:block;transition:transform .65s ease}.card-perspective:hover .menu-photo{transform:scale(1.065)}.card-body{padding:20px}.card-desc{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.card-back{padding:22px}.card-foot{margin-top:auto}.menu-section{background:radial-gradient(ellipse at 50% 5%,#382013 0%,#100b09 64%)}
+.menu-tools{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin:-10px 0 28px}.menu-search{background:#241811;border:1px solid #795036;border-radius:14px;padding:13px 18px;min-width:min(100%,320px);color:#f5efe6;outline:none}.menu-search:focus{border-color:#eab968}.menu-count{font:12px var(--font-mono);color:#d9aa76}
+.alchemy-section{background:radial-gradient(ellipse at 20% 20%,#4b2a1a 0%,transparent 45%),radial-gradient(ellipse at 85% 80%,#302b39 0%,transparent 50%),#100b09}.alchemy-section .xy-pad{border-radius:50%;max-width:430px;box-shadow:0 0 0 12px #eab9680b,0 0 0 25px #eab96807,0 25px 90px #000a;background:radial-gradient(circle at 28% 25%,#cf9b5460,transparent 34%),radial-gradient(circle at 70% 78%,#6b3c5260,transparent 40%),repeating-radial-gradient(circle at center,transparent 0 47px,#eab96817 48px 49px),#21140f}.xy-pad::before{content:'';position:absolute;inset:0;background:conic-gradient(from 15deg,#eab96818,#bd5e4112,#c4a5c718,#eab96818);animation:alchemyTurn 28s linear infinite;pointer-events:none}.xy-orb{width:72px;height:72px;margin:-36px 0 0 -36px;box-shadow:0 0 22px #f6d28c,0 0 70px #d48c46a8}.receipt-card{transform:rotate(1deg);transition:transform .35s ease}.receipt-card:hover{transform:rotate(0deg) translateY(-6px)}.alchemy-moods{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:0 auto 25px}.alchemy-moods button{border:1px solid #bb8156;background:#2c1c15;color:#f4d8b5;border-radius:99px;padding:10px 17px;font-size:.82rem}.alchemy-moods button:hover{background:#6a3920}.alchemy-section .section-head{margin-bottom:25px}@keyframes alchemyTurn{to{transform:rotate(360deg)}}
+.pay-backdrop{position:fixed;inset:0;background:#000b;z-index:300;display:none;align-items:center;justify-content:center;padding:20px;backdrop-filter:blur(12px)}.pay-backdrop.open{display:flex}.pay-modal{width:min(450px,100%);background:#f5efe6;color:#27170e;border-radius:26px;padding:28px;box-shadow:0 30px 90px #000b;max-height:92vh;overflow:auto}.pay-modal h2{font:600 2rem var(--font-display)}.pay-modal p{color:#765f4c;font-size:.88rem}.pay-methods{display:flex;gap:8px;margin:20px 0}.pay-methods button{flex:1;border:1px solid #c5aa91;border-radius:12px;padding:12px;color:#382012;font-weight:700}.pay-methods button.selected{background:#302016;color:#f5efe6}.pay-qr{margin:18px auto;padding:14px;background:white;width:190px;border:1px solid #ddd;border-radius:12px;text-align:center}.pay-qr svg{width:160px;height:160px}.pay-input{width:100%;padding:13px;border:1px solid #bca18a;border-radius:12px;background:white;color:#21160f;margin:12px 0}.pay-action{width:100%;background:#392216;color:#fff1db;padding:15px;border-radius:12px;font-weight:700}.pay-close{float:right;color:#493323;font-size:1.4rem}.pay-disclaimer{font-size:.73rem!important;color:#9b513b!important;margin-top:13px}.pay-success{text-align:center;padding:22px 0}.pay-success strong{font:600 2rem var(--font-display);display:block;margin-bottom:12px}
+@media(max-width:640px){.menu-tools{justify-content:center}.menu-search{width:100%}.alchemy-section .xy-pad{max-width:320px}.card-perspective{height:440px}}
+@media(prefers-reduced-motion:reduce){.xy-pad::before{animation:none}}
+
 </style>
 <style>
 #genieFollower,.barista-companion{display:none!important}
@@ -2137,7 +2148,7 @@
         <p class="section-desc">Drag or tap anywhere across the coordinate plane to print a custom coffee &amp; pastry ticket tuned to your mood.</p>
       </div>
 
-      <div class="diet-toggles reveal" id="dietToggles">
+      <div class="alchemy-moods" aria-label="Quick mood selections"><button type="button" data-mood="focus">⚡ Morning focus</button><button type="button" data-mood="cozy">☁ Cozy afternoon</button><button type="button" data-mood="bold">✦ Bold & rich</button><button type="button" data-mood="bright">☀ Bright & fresh</button></div><div class="diet-toggles reveal" id="dietToggles">
         <button class="pill-choice" data-diet="vegan">Vegan</button>
         <button class="pill-choice" data-diet="nutFree">Nut-Free</button>
         <button class="pill-choice" data-diet="glutenFree">Gluten-Free</button>
@@ -2230,7 +2241,7 @@
         <button class="pill-choice" data-cat="pastry">Bakery</button>
       </div>
 
-      <div class="menu-grid" id="menuGrid"></div>
+      <div class="menu-tools"><input class="menu-search" id="menuSearch" placeholder="Search coffee, tea, pastries…" aria-label="Search menu"><span class="menu-count" id="menuCount">Explore our collection</span></div><div class="menu-grid" id="menuGrid"></div>
     </div>
   </section>
 
@@ -2439,11 +2450,12 @@
         <span class="mono" style="font-size:0.8rem; color:var(--cream-70);">Order Subtotal</span>
         <span class="mono" style="font-size:1.35rem; font-weight:600; color:var(--gold);" id="traySubtotal">₹0</span>
       </div>
-      <button class="btn-primary" id="checkoutBtn" style="width:100%; justify-content:center;">Send Order to Barista</button>
+      <button class="btn-primary" id="checkoutBtn" style="width:100%; justify-content:center;">Proceed to Demo Checkout</button>
     </div>
   </aside>
 
-  <div class="toast" id="toast">Added to your tasting tray</div>
+  <div class="pay-backdrop" id="payBackdrop" role="dialog" aria-modal="true" aria-label="Demo payment checkout"><div class="pay-modal"><button class="pay-close" id="payClose" aria-label="Close payment">✕</button><div id="payForm"><span class="mono" style="font-size:.7rem;color:#a45c31">THE BREW THEORY / DEMO CHECKOUT</span><h2>One last sip.</h2><p>This is a simulated payment experience for a student project.</p><h2 id="payAmount" style="margin-top:14px">₹0</h2><div class="pay-methods"><button class="selected" data-paymethod="upi">UPI ID</button><button data-paymethod="qr">QR Demo</button></div><div id="upiField"><label for="demoUpi" style="font-size:.8rem">Sample UPI ID</label><input id="demoUpi" class="pay-input" placeholder="demo@upi" autocomplete="off"></div><div id="demoQR" hidden><div class="pay-qr"><svg viewBox="0 0 120 120" aria-label="Decorative demo QR pattern"><rect width="120" height="120" fill="white"/><g fill="#27170e"><path d="M8 8h32v32H8zm72 0h32v32H80zM8 80h32v32H8z"/><path d="M50 10h10v20H50zm15 0h10v10H65zM50 40h20v10H50zm30 10h30v10H80zM50 65h10v35H50zm15 0h15v10H65zm20 5h10v25H85zm15 0h10v10h-10zM65 90h15v20H65zm25 15h20v8H90z"/></g><g fill="white"><path d="M15 15h18v18H15zm72 0h18v18H87zM15 87h18v18H15z"/></g><g fill="#27170e"><path d="M20 20h8v8h-8zm72 0h8v8h-8zM20 92h8v8h-8z"/></g></svg></div><p style="text-align:center">Illustration only — not a scannable payment code</p></div><p id="payError" style="color:#a52e22;min-height:20px"></p><button class="pay-action" id="payConfirm">Simulate successful payment →</button><p class="pay-disclaimer">DEMO ONLY · No real UPI transaction, payment processing, or personal data collection.</p></div><div id="paySuccess" class="pay-success" hidden><div style="font-size:3rem">✓</div><strong>Order confirmed!</strong><p>Your demo order <b id="demoOrderId"></b> has been placed.</p><p style="margin-top:12px">No money was charged.</p><button class="pay-action" style="margin-top:24px" onclick="document.getElementById('payBackdrop').classList.remove('open')">Back to the café</button></div></div></div>
+<div class="toast" id="toast">Added to your tasting tray</div>
 
   <script>
     /* =========================================================
@@ -2971,6 +2983,12 @@
         computePairing(false);
       }
 
+      document.querySelectorAll('[data-mood]').forEach(btn => btn.addEventListener('click', () => {
+        const preset = {focus:[.22,.16],cozy:[.78,.85],bold:[.88,.25],bright:[.13,.65]}[btn.dataset.mood];
+        coords={x:preset[0],y:preset[1]};xyOrb.style.left=`${coords.x*100}%`;xyOrb.style.top=`${coords.y*100}%`;
+        computePairing();
+        document.querySelectorAll('[data-mood]').forEach(b=>b.style.background=b===btn?'#784727':'#2c1c15');
+      }));
       xyPad.addEventListener('pointerdown', (e) => {
         isDragging = true;
         xyPad.classList.add('dragging');
@@ -3058,11 +3076,15 @@
       }
     }
 
-    const PHOTO_IDS = {"ethiopian-yirgacheffe": "photo-1442512595331-e89e73853f31", "colombian-supremo": "photo-1511920170033-f8396924c348", "monsooned-malabar": "photo-1495474472287-4d71bcdd2085", "cold-brew-tonic": "photo-1461023058943-07fcbe16d735", "rose-cardamom-latte": "photo-1570968915860-54d5c301fa9f", "matcha-oat-latte": "photo-1515823064-d6e0c04616a7", "darjeeling-first-flush": "photo-1544787219-7f47ccb76574", "spiced-kulhar-chai": "photo-1571934811356-5cc061b6821f", "butter-croissant": "photo-1555507036-ab1f4038808a", "vegan-banana-loaf": "photo-1606313564200-e75d5e30476c", "gf-dark-brownie": "photo-1606313564200-e75d5e30476c"};
+    const PHOTO_IDS = {"ethiopian-yirgacheffe": "photo-1442512595331-e89e73853f31", "colombian-supremo": "photo-1511920170033-f8396924c348", "monsooned-malabar": "photo-1495474472287-4d71bcdd2085", "cold-brew-tonic": "photo-1461023058943-07fcbe16d735", "rose-cardamom-latte": "photo-1570968915860-54d5c301fa9f", "matcha-oat-latte": "photo-1515823064-d6e0c04616a7", "darjeeling-first-flush": "photo-1544787219-7f47ccb76574", "spiced-kulhar-chai": "photo-1571934811356-5cc061b6821f", "butter-croissant": "photo-1555507036-ab1f4038808a", "vegan-banana-loaf": "photo-1578985545062-69928b1d9587", "gf-dark-brownie": "photo-1606313564200-e75d5e30476c"};
     const menuGrid = document.getElementById('menuGrid');
-    function renderMenu(filter = 'all') {
-      const list = filter === 'all' ? MENU_ITEMS : MENU_ITEMS.filter(m => m.category === filter);
-      menuGrid.innerHTML = list.map((item) => `
+    let activeMenuCategory = 'all';
+    function renderMenu(filter = activeMenuCategory) {
+      activeMenuCategory = filter;
+      const q = (document.getElementById('menuSearch')?.value || '').trim().toLowerCase();
+      const list = MENU_ITEMS.filter(m => (filter === 'all' || m.category === filter) && (!q || [m.name,m.description,m.origin,m.notes].join(' ').toLowerCase().includes(q)));
+      document.getElementById('menuCount').textContent = `${list.length} curated item${list.length === 1 ? '' : 's'}`;
+      menuGrid.innerHTML = list.length ? list.map((item) => `
         <div class="card-perspective" data-id="${item.id}">
           <div class="card-flipper">
             <!-- FRONT -->
@@ -3118,7 +3140,7 @@
             </div>
           </div>
         </div>
-      `).join('');
+      `).join('') : `<div style="grid-column:1/-1;text-align:center;padding:60px 10px;color:#d5b38c">No matches found. Try another search.</div>`;
     }
 
     window.toggleFlip = (id) => {
@@ -3134,6 +3156,7 @@
       });
     });
 
+    document.getElementById('menuSearch').addEventListener('input', () => renderMenu());
     renderMenu('all');
 
     /* =========================================================
@@ -3221,17 +3244,32 @@
     }
 
     document.getElementById('checkoutBtn').addEventListener('click', () => {
-      if (tray.size === 0) {
-        showToast('Add an item to your tray first');
-        return;
-      }
-      const orderNum = Math.floor(1000 + Math.random() * 8999);
-      tray.clear();
-      renderTray();
-      closeTray();
-      showToast(`Order #BT-${orderNum} sent to our baristas!`);
+      if (tray.size === 0) return showToast('Add an item to your tray first');
+      let total=0;tray.forEach((qty,id)=>{const item=MENU_ITEMS.find(m=>m.id===id);if(item)total+=item.price*qty;});
+      document.getElementById('payAmount').textContent=`₹${total}`;
+      document.getElementById('payBackdrop').classList.add('open');
+      document.getElementById('paySuccess').hidden=true;
+      document.getElementById('payForm').hidden=false;
     });
-
+    const payBackdrop=document.getElementById('payBackdrop');
+    const closePayment=()=>payBackdrop.classList.remove('open');
+    document.getElementById('payClose').addEventListener('click',closePayment);
+    payBackdrop.addEventListener('click',e=>{if(e.target===payBackdrop)closePayment();});
+    document.addEventListener('keydown',e=>{if(e.key==='Escape')closePayment();});
+    document.querySelectorAll('[data-paymethod]').forEach(btn=>btn.addEventListener('click',()=>{
+      document.querySelectorAll('[data-paymethod]').forEach(b=>b.classList.toggle('selected',b===btn));
+      document.getElementById('upiField').hidden=btn.dataset.paymethod!=='upi';
+      document.getElementById('demoQR').hidden=btn.dataset.paymethod!=='qr';
+    }));
+    document.getElementById('payConfirm').addEventListener('click',()=>{
+      const method=document.querySelector('[data-paymethod].selected').dataset.paymethod;
+      const upi=document.getElementById('demoUpi').value.trim();
+      if(method==='upi' && !/^[\w.\-]{2,}@[\w.\-]{2,}$/.test(upi)) return document.getElementById('payError').textContent='Enter a sample UPI ID such as demo@upi';
+      document.getElementById('payError').textContent='';
+      document.getElementById('demoOrderId').textContent='BT-'+Math.floor(10000+Math.random()*90000);
+      document.getElementById('payForm').hidden=true;document.getElementById('paySuccess').hidden=false;
+      tray.clear();renderTray();closeTray();
+    });
     renderTray();
 
     /* =========================================================
