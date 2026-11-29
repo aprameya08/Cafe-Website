@@ -1923,6 +1923,17 @@
 #menu .card-back{background:#2b1d15}
 @media(max-width:1000px){#menu .menu-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:620px){#menu .menu-grid{grid-template-columns:1fr}#menu .card-perspective{height:460px}#menu .card-art{height:230px}#menu .menu-filters{overflow-x:auto;flex-wrap:nowrap;justify-content:flex-start;padding-bottom:8px}#menu .menu-filters button{white-space:nowrap}#menu .section-title{font-size:3.4rem}}
+
+/* FIXED FLOATING SOUND PLAYER */
+.ambient-dock{position:fixed;bottom:22px;left:22px;z-index:175;font-family:var(--font-body)}
+.ambient-toggle{display:flex;align-items:center;gap:11px;background:#21150feF;border:1px solid #d48c4677;border-radius:60px;padding:9px 16px 9px 9px;box-shadow:0 12px 38px #000a;color:#f5efe6;backdrop-filter:blur(15px);cursor:pointer;transition:transform .2s}
+.ambient-toggle:hover{transform:translateY(-3px)}.ambient-record,.ambient-disc{display:grid;place-items:center;border-radius:50%;background:repeating-radial-gradient(circle,#17120f 0px,#17120f 3px,#3d3229 4px,#17120f 6px);border:2px solid #4b3827;flex-shrink:0}.ambient-record{width:40px;height:40px}.ambient-record span,.ambient-disc span{width:15px;height:15px;background:#eab968;border:4px solid #49301e;border-radius:50%}.ambient-mini-label,.ambient-kicker{font:500 11px var(--font-mono);letter-spacing:.14em;color:#eab968}.ambient-dock.is-playing .ambient-record,.ambient-dock.is-playing .ambient-disc{animation:spin 5s linear infinite}
+.ambient-panel{position:absolute;bottom:72px;left:0;width:min(370px,calc(100vw - 28px));background:linear-gradient(145deg,#322016,#130d0a);border:1px solid #d48c4666;border-radius:22px;padding:22px;box-shadow:0 20px 75px #000d;color:#f5efe6;backdrop-filter:blur(20px)}.ambient-panel[hidden]{display:none!important}.ambient-head{display:flex;align-items:start;justify-content:space-between;gap:12px}.ambient-head h3{font-size:28px;margin-top:5px}.ambient-head button{border:1px solid #ffffff44;border-radius:50%;width:32px;height:32px}.ambient-now{display:flex;gap:16px;align-items:center;margin:18px 0;padding:17px 0;border-top:1px solid #ffffff22;border-bottom:1px solid #ffffff22}.ambient-disc{width:72px;height:72px}.ambient-disc span{width:25px;height:25px}.ambient-now strong{font-size:14px}.ambient-now p{font-size:12px;color:#c8b6a6;margin-top:5px}.ambient-sounds{display:grid;grid-template-columns:1fr;gap:9px}.ambient-sounds .sound-btn{padding:13px 14px}.ambient-volume{display:flex;align-items:center;gap:10px;margin:20px 0}.ambient-volume label,.ambient-volume output{font:11px var(--font-mono);color:#dfc5a6}.ambient-volume input{flex:1;min-width:0;accent-color:#eab968}.ambient-stop{border:1px solid #ffffff44;border-radius:12px;padding:12px;width:100%;color:#f5efe6}.ambient-hint{text-align:center;color:#aa9687;font-size:11px;margin-top:12px}
+/* FIXED ATMOSPHERE MAP */
+.seating-map{display:flex;flex-direction:column;gap:15px;min-height:445px;background:radial-gradient(ellipse at center,#35251b,#140e0b 85%)}.seating-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:10px;letter-spacing:.12em;color:#eab968}.seat-live{font-size:10px;color:#bddbb5}.seat-live i{display:inline-block;width:7px;height:7px;border-radius:50%;background:#8eb985;margin-right:5px}.seating-map h3{font-size:clamp(22px,3vw,30px)}.seating-map #zoneMood{font-size:13px;color:#c6b4a4}.seating-scene{position:relative;min-height:230px;flex:1;border-radius:18px;border:1px solid #eab96833;overflow:hidden;background:radial-gradient(ellipse at center,#493222,#1b130f 75%)}.seating-scene:before{content:'';position:absolute;inset:0;background-image:linear-gradient(#eab96815 1px,transparent 1px),linear-gradient(90deg,#eab96815 1px,transparent 1px);background-size:50px 50px}.seat-glow{position:absolute;inset:0;background:radial-gradient(circle,#eab96816,transparent 65%)}.seat-table{position:absolute;width:62px;height:62px;border-radius:50%;border:7px solid #b0834f;background:radial-gradient(circle,#744d2e,#382318);display:grid;place-items:center;box-shadow:0 8px 22px #0009,0 0 0 12px #eab96812}.seat-table span{font:12px var(--font-mono);color:#f5d8ad}.t1{top:20%;left:17%}.t2{top:20%;right:18%}.t3{bottom:18%;left:30%}.t4{bottom:18%;right:27%}.seat-scene-caption{position:absolute;bottom:7px;left:0;right:0;text-align:center;font:9px var(--font-mono);letter-spacing:.1em;color:#f5efe699}.seating-map[data-zone="vinyl-lounge"] .seating-scene{background:radial-gradient(ellipse,#493122,#171019 80%)}.seating-map[data-zone="botanical-atrium"] .seating-scene{background:radial-gradient(ellipse,#354632,#111b13 85%)}
+@media(max-width:640px){.ambient-dock{left:12px;bottom:12px}.ambient-mini-label{display:none}.ambient-toggle{padding:7px}.ambient-panel{bottom:61px}.seat-table{width:48px;height:48px}}
+@media(prefers-reduced-motion:reduce){.ambient-dock.is-playing .ambient-record,.ambient-dock.is-playing .ambient-disc{animation:none}}
+
 </style>
 <style>
 #genieFollower,.barista-companion{display:none!important}
@@ -1933,7 +1944,87 @@
 #barista3dPanel[hidden]{display:none}#barista3dPanel a{color:#eab968}
 @media(max-width:700px){#barista3dFollower{width:110px;height:155px}}
 @media(prefers-reduced-motion:reduce){#barista3dFollower{transition:none}}
-</style></head>
+</style>
+<style id="ai-barista-css">
+.exp-bottom{left:clamp(150px,12vw,190px)!important}
+@media(max-width:640px){.exp-bottom{left:4%!important;bottom:84px!important}}
+.ai-section{position:relative}
+.ai-shell{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px;align-items:stretch}
+.ai-chat{display:flex;flex-direction:column;min-height:560px;max-height:640px;border:1px solid var(--cream-15);border-radius:26px;background:linear-gradient(160deg,rgba(245,239,230,.06),rgba(245,239,230,.02));backdrop-filter:blur(14px);overflow:hidden}
+.ai-chat-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 20px;border-bottom:1px solid var(--cream-08)}
+.ai-status{display:inline-flex;align-items:center;gap:9px;font:500 .68rem var(--font-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--cream-70)}
+.ai-dot{width:9px;height:9px;border-radius:50%;background:var(--cream-45)}
+.ai-status.live .ai-dot{background:var(--sage);box-shadow:0 0 12px var(--sage)}
+.ai-status.offline .ai-dot{background:var(--gold)}
+.ai-clear{font:500 .68rem var(--font-mono);letter-spacing:.1em;color:var(--cream-45);padding:6px 12px;border:1px solid var(--cream-15);border-radius:99px}
+.ai-clear:hover{color:var(--cream);border-color:var(--caramel)}
+.ai-log{flex:1;overflow-y:auto;padding:20px;display:flex;flex-direction:column;gap:14px;scroll-behavior:smooth}
+.ai-msg{max-width:88%;padding:13px 16px;border-radius:18px;font-size:.93rem;line-height:1.55;animation:aiIn .35s var(--ease-out-expo)}
+@keyframes aiIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.ai-msg.bot{align-self:flex-start;background:var(--bg-mocha);border:1px solid var(--cream-08);border-bottom-left-radius:5px}
+.ai-msg.user{align-self:flex-end;background:linear-gradient(135deg,var(--gold),var(--caramel));color:#1b0f08;font-weight:500;border-bottom-right-radius:5px}
+.ai-msg p+p{margin-top:8px}
+.ai-msg.typing{display:flex;gap:5px;align-items:center;padding:16px 18px}
+.ai-msg.typing i{width:7px;height:7px;border-radius:50%;background:var(--caramel);animation:aiBlink 1.2s infinite}
+.ai-msg.typing i:nth-child(2){animation-delay:.2s}.ai-msg.typing i:nth-child(3){animation-delay:.4s}
+@keyframes aiBlink{0%,80%,100%{opacity:.25;transform:scale(.8)}40%{opacity:1;transform:scale(1.1)}}
+.ai-picks{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.ai-pick{display:inline-flex;align-items:center;gap:8px;padding:8px 8px 8px 14px;border-radius:99px;border:1px solid rgba(234,185,104,.4);background:var(--caramel-soft);font-size:.8rem;color:var(--cream)}
+.ai-pick b{font:500 .72rem var(--font-mono);color:var(--gold)}
+.ai-pick button{width:26px;height:26px;border-radius:50%;background:var(--gold);color:#1b0f08;font-weight:700;line-height:1}
+.ai-pick button:hover{background:var(--cream)}
+.ai-form{display:flex;gap:10px;padding:14px;border-top:1px solid var(--cream-08);background:rgba(13,9,7,.5)}
+.ai-input{flex:1;min-width:0;padding:14px 18px;border-radius:99px;border:1px solid var(--cream-15);background:var(--bg-surface);font-size:.92rem;outline:none;transition:border-color .2s}
+.ai-input:focus{border-color:var(--caramel)}
+.ai-send{padding:0 22px;border-radius:99px;background:linear-gradient(135deg,var(--gold),var(--caramel));color:#1b0f08;font-weight:600;font-size:.88rem}
+.ai-send:disabled{opacity:.5;cursor:wait}
+.ai-side{display:flex;flex-direction:column;gap:18px}
+.ai-card{padding:22px;border:1px solid var(--cream-15);border-radius:22px;background:var(--bg-surface)}
+.ai-card h3{font-size:1.2rem;margin-bottom:12px}
+.ai-chips{display:flex;flex-direction:column;gap:9px}
+.ai-chip{text-align:left;padding:12px 16px;border-radius:14px;border:1px solid var(--cream-15);font-size:.86rem;color:var(--cream-70);transition:all .25s}
+.ai-chip:hover{border-color:var(--caramel);color:var(--cream);background:var(--caramel-soft);transform:translateX(4px)}
+.ai-note{font-size:.78rem;color:var(--cream-45);line-height:1.6}
+.ai-note code{font-family:var(--font-mono);font-size:.72rem;color:var(--gold)}
+@media(max-width:900px){.ai-shell{grid-template-columns:1fr}.ai-chat{min-height:500px}}
+@media(prefers-reduced-motion:reduce){.ai-msg{animation:none}.ai-msg.typing i{animation:none;opacity:.7}}
+</style>
+
+<style id="fx-css">
+/* ===== EXTRA EFFECTS ===== */
+.fx-trail{position:fixed;left:0;top:0;width:10px;height:10px;border-radius:50%;pointer-events:none;z-index:150;background:radial-gradient(circle,#eab968,#d48c46 60%,transparent 70%);will-change:transform,opacity}
+.fx-bean{position:fixed;left:0;top:0;width:14px;height:20px;pointer-events:none;z-index:151;border-radius:50%;background:radial-gradient(ellipse at 35% 30%,#7a4a2b,#3b2114 70%);will-change:transform,opacity}
+.fx-bean::after{content:"";position:absolute;left:48%;top:8%;width:2px;height:84%;background:#1c0f08;border-radius:2px;transform:rotate(12deg)}
+.fx-ripple{position:absolute;border-radius:50%;pointer-events:none;background:rgba(255,255,255,.35);transform:scale(0);animation:fxRipple .65s ease-out forwards}
+@keyframes fxRipple{to{transform:scale(1);opacity:0}}
+.btn-primary,.tray-btn,.pay-action,.ai-send{position:relative;overflow:hidden}
+.fx-tilt{transform-style:preserve-3d;transition:transform .25s var(--ease-out-expo),box-shadow .25s;will-change:transform}
+.fx-tilt.fx-active{transition:transform .06s linear}
+.fx-glare{position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(circle at var(--gx,50%) var(--gy,50%),rgba(255,236,200,.18),transparent 55%)}
+.fx-tilt:hover .fx-glare{opacity:1}
+.fx-tilt{position:relative}
+.fx-word{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.12em;margin-bottom:-.12em}
+.fx-word>span{display:inline-block;transform:translateY(110%) rotate(4deg);transition:transform .9s var(--ease-out-expo);transition-delay:calc(var(--i)*55ms)}
+.in-view .fx-word>span,.fx-words-in .fx-word>span{transform:none}
+.fx-steam{position:absolute;pointer-events:none;z-index:3;width:60px;height:160px;filter:blur(10px);opacity:.0;background:radial-gradient(ellipse at 50% 100%,rgba(255,240,220,.35),transparent 70%);animation:fxSteam 5s ease-in-out infinite}
+@keyframes fxSteam{0%{transform:translateY(20px) scaleX(.8);opacity:0}30%{opacity:.55}100%{transform:translateY(-110px) scaleX(1.6);opacity:0}}
+.fx-float-bean{position:absolute;pointer-events:none;border-radius:50%;opacity:.12;background:radial-gradient(ellipse at 35% 30%,#a8703f,#3b2114 70%);will-change:transform}
+.fx-spot{position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(260px circle at var(--sx,50%) var(--sy,50%),rgba(234,185,104,.12),transparent 70%)}
+.stat-card,.ai-card,.info-row,.glass-panel{position:relative;overflow:hidden}
+.stat-card:hover .fx-spot,.ai-card:hover .fx-spot,.info-row:hover .fx-spot,.glass-panel:hover .fx-spot{opacity:1}
+.fx-top{position:fixed;right:22px;bottom:22px;z-index:140;width:50px;height:50px;border-radius:50%;border:1px solid rgba(234,185,104,.5);background:rgba(20,12,8,.85);backdrop-filter:blur(10px);color:#eab968;display:grid;place-items:center;opacity:0;transform:translateY(14px) scale(.9);pointer-events:none;transition:all .4s var(--ease-out-expo)}
+.fx-top.show{opacity:1;transform:none;pointer-events:auto}
+.fx-top:hover{background:#eab968;color:#1b0f08}
+.fx-top svg{position:absolute;inset:-1px;transform:rotate(-90deg)}
+.fx-top circle{fill:none;stroke:#eab968;stroke-width:2;stroke-dasharray:151;stroke-dashoffset:151;transition:stroke-dashoffset .1s}
+.fx-egg{position:fixed;inset:0;z-index:300;pointer-events:none;overflow:hidden}
+.fx-egg i{position:absolute;top:-30px;font-style:normal;font-size:28px;animation:fxFall linear forwards}
+@keyframes fxFall{to{transform:translateY(110vh) rotate(540deg)}}
+@media(hover:none),(pointer:coarse){.fx-trail{display:none}}
+@media(max-width:700px){.fx-top{right:14px;bottom:86px}}
+@media(prefers-reduced-motion:reduce){.fx-trail,.fx-steam,.fx-float-bean{display:none}.fx-word>span{transform:none!important;transition:none}}
+</style>
+</head>
 <body>
   <!-- Preloader -->
   <div class="preloader" id="preloader" aria-hidden="true">
@@ -1966,6 +2057,7 @@
     <div class="nav-links">
       <a href="#brew-lab" class="nav-link">Pour Lab</a>
       <a href="#flavor-alchemy" class="nav-link">Flavor Matrix</a>
+      <a href="#ask-barista" class="nav-link">Ask AI</a>
       <a href="#menu" class="nav-link">Menu</a>
       <a href="#atmosphere" class="nav-link">Atmosphere</a>
       <a href="#story" class="nav-link">Our Craft</a>
@@ -1988,6 +2080,7 @@
   <div class="mobile-menu" id="mobileMenu">
     <a href="#brew-lab" class="mobile-nav-item">Pour-Over Lab</a>
     <a href="#flavor-alchemy" class="mobile-nav-item">Flavor Matrix</a>
+    <a href="#ask-barista" class="mobile-nav-item">Ask the Barista</a>
     <a href="#menu" class="mobile-nav-item">Artisan Menu</a>
     <a href="#atmosphere" class="mobile-nav-item">Sound &amp; Spaces</a>
     <a href="#story" class="mobile-nav-item">Our Craft</a>
@@ -2257,6 +2350,45 @@
     </div>
   </section>
 
+  <!-- AI BARISTA CONCIERGE -->
+  <section class="band ai-section" id="ask-barista">
+    <div class="container">
+      <div class="section-head reveal">
+        <div class="eyebrow">AI Concierge</div>
+        <h2 class="section-title">Ask the <em>Barista</em></h2>
+        <p class="section-desc">Describe your mood, diet, or the weather in your own words. Your barista reads the real menu and builds you a drink-and-bake pairing.</p>
+      </div>
+      <div class="ai-shell reveal">
+        <div class="ai-chat">
+          <div class="ai-chat-head">
+            <span class="ai-status" id="aiStatus"><span class="ai-dot"></span><span id="aiStatusText">Checking connection…</span></span>
+            <button type="button" class="ai-clear" id="aiClear">NEW CHAT</button>
+          </div>
+          <div class="ai-log" id="aiLog" role="log" aria-live="polite"></div>
+          <form class="ai-form" id="aiForm" autocomplete="off">
+            <input class="ai-input" id="aiInput" maxlength="300" placeholder="e.g. I'm tired, it's raining, and I don't do dairy…" aria-label="Message the barista">
+            <button class="ai-send" id="aiSend" type="submit">Ask</button>
+          </form>
+        </div>
+        <aside class="ai-side">
+          <div class="ai-card">
+            <h3 class="serif">Try asking</h3>
+            <div class="ai-chips" id="aiChips">
+              <button type="button" class="ai-chip">I have an exam tomorrow and need to focus</button>
+              <button type="button" class="ai-chip">Something vegan and cozy for a rainy evening</button>
+              <button type="button" class="ai-chip">Surprise me with something bright and fruity</button>
+              <button type="button" class="ai-chip">What pairs best with the Monsooned Malabar?</button>
+            </div>
+          </div>
+          <div class="ai-card">
+            <h3 class="serif">How it works</h3>
+            <p class="ai-note">Your message and the café menu are sent to a language model through a small proxy, which keeps the API key off the page. Suggestions are always limited to real menu items. If no proxy is configured, the chat switches to a clearly labelled <code>offline</code> keyword matcher, which is not AI.</p>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
   <!-- ARTISAN MENU SHOWCASE -->
   <section class="band menu-section" id="menu">
     <div class="container">
@@ -2284,7 +2416,7 @@
       <div class="section-head reveal">
         <div class="eyebrow">Acoustic &amp; Spatial Zones</div>
         <h2 class="section-title">Find Your <em>Atmosphere</em></h2>
-        <p class="section-desc">Explore our three architectural zones, mix live ambient Web Audio soundscapes, and claim an instant table pass.</p>
+        <p class="section-desc">Explore three distinct café spaces and find the corner that suits your mood. Open the floating record player anytime for ambience.</p>
       </div>
 
       <div class="zone-grid">
@@ -2332,55 +2464,40 @@
           </button>
         </div>
 
-        <!-- Soundscape Studio Deck -->
-        <div class="glass-panel studio-deck reveal" id="studioDeck">
-          <canvas id="zoneCanvas" aria-hidden="true"></canvas>
-
-          <div class="deck-content">
-            <div class="turntable">
-              <div class="vinyl-disc" id="vinylDisc">
-                <div class="vinyl-label">
-                  <div class="vinyl-spindle"></div>
-                </div>
-              </div>
-              <div style="flex:1; min-width:190px;">
-                <div class="mono" style="font-size:0.68rem; letter-spacing:0.15em; color:var(--caramel); text-transform:uppercase;">Live Ambient Deck</div>
-                <h3 class="serif" id="zoneTitle" style="font-size:1.5rem; margin:4px 0;">Rainy Glass Conservatory</h3>
-                <p id="zoneMood" style="font-size:0.86rem; color:var(--cream-70);">Recommended Pairing: Darjeeling First Flush + Warm Croissant</p>
-                <div class="eq-bars" style="margin-top:10px;">
-                  <div class="eq-bar"></div><div class="eq-bar"></div><div class="eq-bar"></div><div class="eq-bar"></div><div class="eq-bar"></div>
-                </div>
-              </div>
-            </div>
-
-            <div>
-              <div class="mono" style="font-size:0.7rem; color:var(--cream-45); margin-bottom:10px; text-transform:uppercase; letter-spacing:0.12em;">Interactive Web Audio Mixer</div>
-              <div class="sound-mixer">
-                <button class="sound-btn" data-sound="rain">
-                  <span>Rain on Glass</span>
-                  <span class="sound-state">OFF</span>
-                </button>
-                <button class="sound-btn" data-sound="vinyl">
-                  <span>Vinyl Crackle</span>
-                  <span class="sound-state">OFF</span>
-                </button>
-                <button class="sound-btn" data-sound="chords">
-                  <span>Warm Lo-Fi Pad</span>
-                  <span class="sound-state">OFF</span>
-                </button>
-              </div>
-            </div>
-
-            <div class="seat-pass-box" id="seatPassBox"></div>
-
-            <button class="btn-primary" id="claimPassBtn" style="width:100%; justify-content:center;">
-              Claim Instant Seat Pass
-            </button>
+        <!-- Interactive seating visualization replaces the old audio mixer -->
+        <div class="glass-panel seating-map reveal" id="studioDeck">
+          <div class="seating-top"><span class="mono">EXPLORE THE SPACE</span><span class="seat-live"><i></i> THREE DISTINCT SPACES</span></div>
+          <h3 class="serif" id="zoneTitle">Rainy Glass Conservatory</h3>
+          <p id="zoneMood">Recommended Pairing: Darjeeling First Flush + Warm Croissant</p>
+          <div class="seating-scene" aria-label="Illustrated seating layout">
+            <div class="seat-glow"></div><div class="seat-table t1"><span>01</span></div><div class="seat-table t2"><span>02</span></div><div class="seat-table t3"><span>03</span></div><div class="seat-table t4"><span>04</span></div>
+            <div class="seat-scene-caption">SELECT A SPACE ON THE LEFT TO EXPLORE</div>
           </div>
+          <div class="seat-pass-box" id="seatPassBox"></div>
+          <button class="btn-primary" id="claimPassBtn" style="width:100%;justify-content:center">Claim Instant Seat Pass</button>
         </div>
       </div>
     </div>
   </section>
+
+  <!-- Floating ambient audio control: off by default -->
+  <div class="ambient-dock" id="ambientDock">
+    <button id="ambientToggle" class="ambient-toggle" aria-expanded="false" aria-controls="ambientPanel" aria-label="Open ambient sound player" title="Café ambience">
+      <span class="ambient-record"><span></span></span><span class="ambient-mini-label">SOUNDS</span>
+    </button>
+    <div class="ambient-panel" id="ambientPanel" hidden>
+      <div class="ambient-head"><div><span class="ambient-kicker">THE BREW THEORY / LISTENING ROOM</span><h3 class="serif">Set the mood.</h3></div><button id="ambientClose" aria-label="Close sound player">✕</button></div>
+      <div class="ambient-now"><div class="ambient-disc" id="vinylDisc"><span></span></div><div><strong id="ambientStatus">Your café, your atmosphere</strong><p>Layer sounds to create your own space.</p></div></div>
+      <div class="sound-mixer ambient-sounds">
+        <button class="sound-btn" data-sound="rain"><span>☂ &nbsp; Rain on Glass</span><span class="sound-state">OFF</span></button>
+        <button class="sound-btn" data-sound="vinyl"><span>◉ &nbsp; Vinyl Crackle</span><span class="sound-state">OFF</span></button>
+        <button class="sound-btn" data-sound="chords"><span>♫ &nbsp; Warm Lo-Fi Pad</span><span class="sound-state">OFF</span></button>
+      </div>
+      <div class="ambient-volume"><label for="ambientVolume">VOLUME</label><input id="ambientVolume" type="range" min="0" max="100" value="45" aria-label="Ambient sound volume"><output id="ambientVolumeValue">45%</output></div>
+      <button id="ambientStop" class="ambient-stop">Stop all sounds</button>
+      <p class="ambient-hint">Audio starts only when you select a sound.</p>
+    </div>
+  </div>
 
   <!-- OUR CRAFT & STORY -->
   <section class="band" id="story">
@@ -2738,7 +2855,7 @@
        ========================================================= */
     (() => {
       const canvas = document.getElementById('heroParticles');
-      const ctx = canvas.getContext('2d');
+      const ctx = canvas ? canvas.getContext('2d') : null;
       if (!ctx || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
       let w, h, particles = [], mx = 0.5, my = 0.5;
@@ -3124,7 +3241,7 @@
             <div class="card-face">
               <div class="card-art">
                 <span class="card-cat-badge">${item.category}</span>
-                <img class="menu-photo" src="https://images.unsplash.com/${PHOTO_IDS[item.id]}?auto=format&fit=crop&w=850&q=85" loading="lazy" alt="${item.name}" onerror="this.onerror=null;this.src='assets/espresso.png'">
+                <img class="menu-photo" src="assets/menu/${item.id}.webp" loading="lazy" alt="${item.name}" onerror="this.onerror=null;this.src='assets/espresso.png'">
                 <button class="flip-trigger" aria-label="View ingredients and dietary notes" onclick="toggleFlip('${item.id}')">
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
                 </button>
@@ -3317,10 +3434,11 @@
 
       let activeZone = 'rainy-glass';
       const canvas = document.getElementById('zoneCanvas');
-      const ctx = canvas.getContext('2d');
+      const ctx = canvas ? canvas.getContext('2d') : null;
       let drops = [];
 
       function initZoneParticles() {
+        if (!canvas) return;
         canvas.width = canvas.offsetWidth;
         canvas.height = canvas.offsetHeight;
         drops = Array.from({ length: 38 }, () => ({
@@ -3376,6 +3494,7 @@
           document.querySelectorAll('#zoneList .zone-btn').forEach(b => b.classList.remove('active'));
           btn.classList.add('active');
           activeZone = btn.dataset.zone;
+          document.getElementById('studioDeck').dataset.zone=activeZone;
           document.getElementById('zoneTitle').textContent = ZONES[activeZone].title;
           document.getElementById('zoneMood').textContent = ZONES[activeZone].mood;
           document.getElementById('seatPassBox').classList.remove('visible');
@@ -3393,9 +3512,22 @@
       // Web Audio Multi-Layer Soundscape Mixer
       let audioCtx = null;
       const activeLayers = {};
+      let masterGain = null;
+      const dock = document.getElementById('ambientDock');
+      const panel = document.getElementById('ambientPanel');
+      const toggle = document.getElementById('ambientToggle');
+      const close = document.getElementById('ambientClose');
+      const volume = document.getElementById('ambientVolume');
+      function setOpen(open){ panel.hidden = !open; toggle.setAttribute('aria-expanded',String(open)); }
+      toggle.addEventListener('click',()=>setOpen(panel.hidden));
+      close.addEventListener('click',()=>setOpen(false));
+      document.addEventListener('keydown',e=>{if(e.key==='Escape')setOpen(false)});
+      document.addEventListener('pointerdown',e=>{if(!dock.contains(e.target))setOpen(false)});
+      volume.addEventListener('input',()=>{document.getElementById('ambientVolumeValue').textContent=volume.value+'%';if(masterGain)masterGain.gain.setTargetAtTime(Number(volume.value)/100,audioCtx.currentTime,.04)});
+      document.getElementById('ambientStop').addEventListener('click',()=>{document.querySelectorAll('.ambient-sounds .sound-btn.active').forEach(b=>b.click())});
 
       function ensureCtx() {
-        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (!audioCtx) { audioCtx = new (window.AudioContext || window.webkitAudioContext)(); masterGain=audioCtx.createGain(); masterGain.gain.value=Number(volume.value)/100;masterGain.connect(audioCtx.destination); }
         if (audioCtx.state === 'suspended') audioCtx.resume();
         return audioCtx;
       }
@@ -3426,7 +3558,7 @@
         const gain = ctx.createGain();
         gain.gain.value = type === 'rain' ? 0.14 : 0.11;
 
-        src.connect(filter).connect(gain).connect(ctx.destination);
+        src.connect(filter).connect(gain).connect(masterGain);
         src.start();
         return () => { try { src.stop(); src.disconnect(); } catch {} };
       }
@@ -3440,7 +3572,7 @@
           osc.type = 'sine';
           osc.frequency.value = f;
           gain.gain.value = 0.018;
-          osc.connect(gain).connect(ctx.destination);
+          osc.connect(gain).connect(masterGain);
           osc.start();
           return osc;
         });
@@ -3449,11 +3581,10 @@
 
       function refreshDeckVisuals() {
         const anyOn = Object.keys(activeLayers).length > 0;
-        document.getElementById('vinylDisc').classList.toggle('playing', anyOn);
-        document.getElementById('studioDeck').classList.toggle('playing-audio', anyOn);
+        dock.classList.toggle('is-playing',anyOn); document.getElementById('ambientStatus').textContent=anyOn?'Your soundscape is playing':'Your café, your atmosphere';
       }
 
-      document.querySelectorAll('.sound-btn').forEach((btn) => {
+      document.querySelectorAll('.ambient-sounds .sound-btn').forEach((btn) => {
         btn.addEventListener('click', () => {
           const key = btn.dataset.sound;
           if (activeLayers[key]) {
@@ -3549,7 +3680,295 @@
  const labels=[['brew-lab','Time to experiment with the perfect pour!'],['flavor-alchemy','Find a flavor that matches your mood.'],['menu','Let me show you the good stuff.'],['atmosphere','Pick your perfect café corner.'],['story','Every cup has a story.']];
  if('IntersectionObserver'in window){const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting)document.getElementById('genieMessage').textContent=labels.find(p=>p[0]===e.target.id)?.[1]||'Welcome!'}),{threshold:.2});labels.forEach(([id])=>{const el=document.getElementById(id);if(el)observer.observe(el)})}
 })();
-</script><div id="barista3dFollower" class="guide-home" aria-label="Interactive 3D café guide"><canvas id="barista3dCanvas" aria-hidden="true"></canvas><button id="barista3dButton" aria-label="Open café guide" aria-expanded="false" aria-controls="barista3dPanel"></button><span class="guide-hint" aria-hidden="true">MEET YOUR GUIDE ✦</span></div>
+</script><script id="ai-barista-js">
+(() => {
+  /* ---- CONFIG ----
+     Set AI_ENDPOINT to your deployed proxy URL (see /server/worker.js).
+     Leave empty to use the labelled offline fallback. */
+  const AI_ENDPOINT = (window.BREW_AI_ENDPOINT || '').trim();
+
+  const log = document.getElementById('aiLog');
+  const form = document.getElementById('aiForm');
+  const input = document.getElementById('aiInput');
+  const sendBtn = document.getElementById('aiSend');
+  const statusEl = document.getElementById('aiStatus');
+  const statusText = document.getElementById('aiStatusText');
+  if (!log || typeof MENU_ITEMS === 'undefined') return;
+
+  let history = [];
+  const esc = t => String(t).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const byId = id => MENU_ITEMS.find(m => m.id === id);
+
+  const menuForModel = () => MENU_ITEMS.map(m => ({
+    id: m.id, name: m.name, category: m.category, price_inr: m.price, notes: m.notes,
+    description: m.description, vegan: !!m.vegan, nut_free: !!m.nutFree, gluten_free: !!m.glutenFree,
+    allergens: m.allergens || []
+  }));
+
+  function setStatus(mode) {
+    statusEl.className = 'ai-status ' + mode;
+    statusText.textContent = mode === 'live' ? 'Live AI · connected' : 'Offline mode · keyword matcher, not AI';
+  }
+  setStatus(AI_ENDPOINT ? 'live' : 'offline');
+
+  function addMsg(role, html, picks) {
+    const d = document.createElement('div');
+    d.className = 'ai-msg ' + role;
+    d.innerHTML = html;
+    if (picks && picks.length) {
+      const wrap = document.createElement('div');
+      wrap.className = 'ai-picks';
+      picks.forEach(id => {
+        const m = byId(id); if (!m) return;
+        const el = document.createElement('span');
+        el.className = 'ai-pick';
+        el.innerHTML = `${esc(m.name)} <b>₹${m.price}</b><button type="button" aria-label="Add ${esc(m.name)} to tray">+</button>`;
+        el.querySelector('button').addEventListener('click', () => window.addToTray(id));
+        wrap.appendChild(el);
+      });
+      d.appendChild(wrap);
+    }
+    log.appendChild(d);
+    log.scrollTop = log.scrollHeight;
+    return d;
+  }
+  const paras = t => t.split(/\n{2,}|\n/).filter(Boolean).map(x => `<p>${esc(x)}</p>`).join('');
+
+  function greet() {
+    log.innerHTML = '';
+    history = [];
+    addMsg('bot', `<p>Hi, I'm your barista. Tell me how you're feeling, any dietary needs, or what you're craving, and I'll pair something from our menu.</p>`);
+  }
+
+  /* ---- Offline fallback: transparent keyword scoring, NOT AI ---- */
+  function offlineReply(q) {
+    const t = q.toLowerCase();
+    const need = { vegan: /vegan|dairy[- ]?free|no dairy|plant/.test(t), nut: /nut/.test(t), gf: /gluten/.test(t) };
+    let pool = MENU_ITEMS.filter(m => (!need.vegan || m.vegan) && (!need.nut || m.nutFree) && (!need.gf || m.glutenFree));
+    const score = m => {
+      let sc = 0;
+      if (/focus|exam|study|work|tired|sleepy|energy|wake/.test(t)) sc += m.energy * 3;
+      if (/cozy|rain|cold|comfort|evening|relax|calm/.test(t)) sc += (m.energy < 0.5 ? 2 : 0) + (/chai|latte|cardamom|loaf|brownie/i.test(m.name) ? 2 : 0);
+      if (/bright|fruit|fresh|light|summer|hot day/.test(t)) sc += (1 - m.brightness) * 2 + (/tonic|ethiopian|darjeeling/i.test(m.name) ? 2 : 0);
+      if (/bold|rich|strong|dark|chocolate/.test(t)) sc += m.brightness * 2 + (/malabar|brownie|colombian/i.test(m.name) ? 2 : 0);
+      if (t.includes(m.name.toLowerCase().split(' ')[0])) sc += 5;
+      return sc + Math.random() * 0.3;
+    };
+    const drinks = pool.filter(m => m.category !== 'pastry').sort((a, b) => score(b) - score(a));
+    const bakes = pool.filter(m => m.category === 'pastry').sort((a, b) => score(b) - score(a));
+    const picks = [drinks[0], bakes[0]].filter(Boolean);
+    if (!picks.length) return { text: "I couldn't find a match with those dietary needs. Try loosening one of them.", picks: [] };
+    return {
+      text: `Here's a pairing based on keywords in your message (offline mode, so this is simple matching rather than AI):\n${picks.map(m => `${m.name}: ${m.description}`).join('\n')}`,
+      picks: picks.map(m => m.id)
+    };
+  }
+
+  /* ---- Live AI via proxy ---- */
+  async function liveReply() {
+    const ctrl = new AbortController();
+    const to = setTimeout(() => ctrl.abort(), 25000);
+    try {
+      const res = await fetch(AI_ENDPOINT, {
+        method: 'POST', headers: { 'Content-Type': 'application/json' }, signal: ctrl.signal,
+        body: JSON.stringify({ messages: history.slice(-10), menu: menuForModel() })
+      });
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      const data = await res.json();
+      const text = String(data.reply || '').slice(0, 1500);
+      if (!text) throw new Error('empty reply');
+      const picks = (Array.isArray(data.picks) ? data.picks : []).filter(id => byId(id)).slice(0, 3);
+      return { text, picks };
+    } finally { clearTimeout(to); }
+  }
+
+  async function ask(q) {
+    q = q.trim(); if (!q) return;
+    addMsg('user', esc(q));
+    history.push({ role: 'user', content: q });
+    input.value = ''; sendBtn.disabled = true;
+    const typing = addMsg('bot typing', '<i></i><i></i><i></i>');
+    let out;
+    try {
+      if (AI_ENDPOINT) { out = await liveReply(); setStatus('live'); }
+      else { await new Promise(r => setTimeout(r, 500)); out = offlineReply(q); }
+    } catch (e) {
+      setStatus('offline');
+      out = offlineReply(q);
+      out.text = "I couldn't reach the AI service just now, so here's the offline matcher instead.\n" + out.text;
+    }
+    typing.remove();
+    addMsg('bot', paras(out.text), out.picks);
+    history.push({ role: 'assistant', content: out.text });
+    sendBtn.disabled = false; input.focus();
+  }
+
+  form.addEventListener('submit', e => { e.preventDefault(); ask(input.value); });
+  document.querySelectorAll('#aiChips .ai-chip').forEach(c => c.addEventListener('click', () => ask(c.textContent)));
+  document.getElementById('aiClear').addEventListener('click', greet);
+  greet();
+})();
+</script>
+<script id="fx-js">
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
+  const $$ = (q, r = document) => [...r.querySelectorAll(q)];
+
+  /* 1. Word-by-word headline reveal */
+  $$('.section-title').forEach(t => {
+    if (t.dataset.fx) return; t.dataset.fx = 1;
+    let i = 0;
+    const walk = node => {
+      [...node.childNodes].forEach(n => {
+        if (n.nodeType === 3) {
+          const frag = document.createDocumentFragment();
+          n.textContent.split(/(\s+)/).forEach(w => {
+            if (!w.trim()) { frag.appendChild(document.createTextNode(w)); return; }
+            const o = document.createElement('span'); o.className = 'fx-word';
+            const inn = document.createElement('span'); inn.textContent = w; inn.style.setProperty('--i', i++);
+            o.appendChild(inn); frag.appendChild(o);
+          });
+          n.replaceWith(frag);
+        } else if (n.nodeType === 1) walk(n);
+      });
+    };
+    walk(t);
+    t.setAttribute('aria-label', t.textContent.replace(/\s+/g, ' ').trim());
+  });
+  const hio = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('fx-words-in'); hio.unobserve(e.target); } }), { threshold: .3 });
+  $$('.section-title').forEach(t => hio.observe(t));
+
+  /* 2. Button ripple */
+  document.addEventListener('pointerdown', e => {
+    const b = e.target.closest('.btn-primary,.tray-btn,.pay-action,.ai-send'); if (!b) return;
+    const r = b.getBoundingClientRect(), d = Math.max(r.width, r.height) * 2;
+    const el = document.createElement('span'); el.className = 'fx-ripple';
+    el.style.cssText = `width:${d}px;height:${d}px;left:${e.clientX - r.left - d / 2}px;top:${e.clientY - r.top - d / 2}px`;
+    b.appendChild(el); setTimeout(() => el.remove(), 700);
+  });
+
+  /* 3. Spotlight on cards (all devices) + 3D tilt & glare (mouse only) */
+  $$('.stat-card,.ai-card,.info-row,.glass-panel').forEach(c => {
+    const sp = document.createElement('span'); sp.className = 'fx-spot'; c.appendChild(sp);
+    c.addEventListener('pointermove', e => {
+      const r = c.getBoundingClientRect();
+      c.style.setProperty('--sx', (e.clientX - r.left) + 'px'); c.style.setProperty('--sy', (e.clientY - r.top) + 'px');
+    });
+  });
+  if (fine && !reduce) {
+    $$('.stat-card,.ai-card').forEach(c => {
+      c.classList.add('fx-tilt');
+      const g = document.createElement('span'); g.className = 'fx-glare'; c.appendChild(g);
+      c.addEventListener('pointermove', e => {
+        const r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+        c.classList.add('fx-active');
+        c.style.transform = `perspective(900px) rotateX(${(.5 - y) * 9}deg) rotateY(${(x - .5) * 12}deg) translateZ(6px)`;
+        c.style.setProperty('--gx', x * 100 + '%'); c.style.setProperty('--gy', y * 100 + '%');
+      });
+      c.addEventListener('pointerleave', () => { c.classList.remove('fx-active'); c.style.transform = ''; });
+    });
+
+    /* 4. Magnetic buttons */
+    $$('.btn-primary,.tray-btn,.exp-text-link').forEach(b => {
+      b.addEventListener('pointermove', e => {
+        const r = b.getBoundingClientRect();
+        b.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * .22}px,${(e.clientY - r.top - r.height / 2) * .3}px)`;
+      });
+      b.addEventListener('pointerleave', () => { b.style.transition = 'transform .5s var(--ease-spring)'; b.style.transform = ''; setTimeout(() => b.style.transition = '', 500); });
+    });
+
+    /* 5. Glowing cursor trail */
+    const N = 12, dots = [], pos = Array.from({ length: N }, () => ({ x: -50, y: -50 }));
+    for (let i = 0; i < N; i++) { const d = document.createElement('div'); d.className = 'fx-trail'; d.style.opacity = 0; document.body.appendChild(d); dots.push(d); }
+    let mx = -50, my = -50, moved = 0;
+    addEventListener('pointermove', e => { mx = e.clientX; my = e.clientY; moved = performance.now(); });
+    (function loop() {
+      let x = mx, y = my;
+      dots.forEach((d, i) => {
+        const p = pos[i]; p.x += (x - p.x) * (.42 - i * .02); p.y += (y - p.y) * (.42 - i * .02);
+        const k = 1 - i / N, live = performance.now() - moved < 700;
+        d.style.transform = `translate(${p.x - 5}px,${p.y - 5}px) scale(${k * .9})`;
+        d.style.opacity = live ? k * .45 : 0;
+        x = p.x; y = p.y;
+      });
+      requestAnimationFrame(loop);
+    })();
+  }
+
+  /* 6. Click: burst of coffee beans */
+  document.addEventListener('click', e => {
+    if (reduce || e.target.closest('input,textarea,select,.ai-log,#barista3dPanel')) return;
+    for (let i = 0; i < 7; i++) {
+      const b = document.createElement('div'); b.className = 'fx-bean'; document.body.appendChild(b);
+      const a = Math.random() * Math.PI * 2, v = 60 + Math.random() * 90, rot = (Math.random() - .5) * 720;
+      const dx = Math.cos(a) * v, dy = Math.sin(a) * v - 40;
+      b.animate([
+        { transform: `translate(${e.clientX}px,${e.clientY}px) scale(.4) rotate(0)`, opacity: 1 },
+        { transform: `translate(${e.clientX + dx}px,${e.clientY + dy}px) scale(1) rotate(${rot / 2}deg)`, opacity: 1, offset: .5 },
+        { transform: `translate(${e.clientX + dx * 1.2}px,${e.clientY + dy + 120}px) scale(.8) rotate(${rot}deg)`, opacity: 0 }
+      ], { duration: 900 + Math.random() * 300, easing: 'cubic-bezier(.2,.7,.3,1)' }).onfinish = () => b.remove();
+    }
+  });
+
+  /* 7. Hero: mouse parallax on photo/orbs, steam wisps, floating beans */
+  const hero = document.getElementById('top');
+  if (hero && !reduce) {
+    const photo = hero.querySelector('.exp-photo'), orbs = $$('.exp-orb', hero), head = hero.querySelector('.exp-headline');
+    for (let i = 0; i < 3; i++) {
+      const st = document.createElement('div'); st.className = 'fx-steam';
+      st.style.cssText = `left:${52 + i * 6}%;top:${42 + i * 3}%;animation-delay:${i * 1.6}s`; hero.appendChild(st);
+    }
+    for (let i = 0; i < 9; i++) {
+      const b = document.createElement('div'); b.className = 'fx-float-bean'; const sz = 14 + Math.random() * 26;
+      b.style.cssText = `width:${sz * .7}px;height:${sz}px;left:${Math.random() * 100}%;top:${Math.random() * 100}%`;
+      b.dataset.d = (.02 + Math.random() * .06).toFixed(3); b.dataset.s = (Math.random() * 6 + 3).toFixed(1); hero.appendChild(b);
+    }
+    const beans = $$('.fx-float-bean', hero);
+    if (fine) hero.addEventListener('pointermove', e => {
+      const r = hero.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+      if (photo) photo.style.translate = `${x * -22}px ${y * -16}px`;
+      orbs.forEach((o, i) => o.style.translate = `${x * (40 + i * 30)}px ${y * (30 + i * 24)}px`);
+      if (head) head.style.translate = `${x * 10}px ${y * 6}px`;
+      beans.forEach(b => b.style.translate = `${x * b.dataset.d * 900}px ${y * b.dataset.d * 900}px`);
+    });
+    let t0 = performance.now();
+    (function drift(t) {
+      beans.forEach((b, i) => b.style.transform = `rotate(${(t / 40) * (i % 2 ? 1 : -1) / b.dataset.s}deg) translateY(${Math.sin(t / 1400 + i) * 12}px)`);
+      requestAnimationFrame(drift);
+    })(t0);
+  }
+
+  /* 8. Back-to-top with progress ring */
+  const top = document.createElement('button'); top.className = 'fx-top'; top.setAttribute('aria-label', 'Back to top');
+  top.innerHTML = '<svg width="50" height="50" viewBox="0 0 50 50"><circle cx="25" cy="25" r="24"/></svg><span aria-hidden="true">↑</span>';
+  document.body.appendChild(top);
+  const ring = top.querySelector('circle');
+  addEventListener('scroll', () => {
+    const h = document.documentElement, p = h.scrollTop / Math.max(1, h.scrollHeight - innerHeight);
+    top.classList.toggle('show', h.scrollTop > 700); ring.style.strokeDashoffset = 151 * (1 - p);
+  }, { passive: true });
+  top.addEventListener('click', () => scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }));
+
+  /* 9. Easter egg: type "coffee" for a shower of cups and beans */
+  let buf = '';
+  addEventListener('keydown', e => {
+    if (e.target.matches('input,textarea')) return;
+    buf = (buf + e.key.toLowerCase()).slice(-6);
+    if (buf === 'coffee' && !reduce) {
+      const w = document.createElement('div'); w.className = 'fx-egg'; document.body.appendChild(w);
+      const set = ['☕', '🫘', '🥐', '✨'];
+      for (let i = 0; i < 40; i++) {
+        const el = document.createElement('i'); el.textContent = set[i % set.length];
+        el.style.cssText = `left:${Math.random() * 100}%;animation-duration:${2.5 + Math.random() * 2.5}s;animation-delay:${Math.random() * 1.2}s;font-size:${20 + Math.random() * 22}px`;
+        w.appendChild(el);
+      }
+      setTimeout(() => w.remove(), 6500); buf = '';
+    }
+  });
+})();
+</script>
+<div id="barista3dFollower" class="guide-home" aria-label="Interactive 3D café guide"><canvas id="barista3dCanvas" aria-hidden="true"></canvas><button id="barista3dButton" aria-label="Open café guide" aria-expanded="false" aria-controls="barista3dPanel"></button><span class="guide-hint" aria-hidden="true">MEET YOUR GUIDE ✦</span></div>
 <div id="barista3dPanel" hidden role="dialog" aria-label="Café guide"><button id="barista3dClose" aria-label="Close café guide" style="float:right;font-size:1.15rem;color:#eab968;padding:3px 8px">✕</button><div class="guide-kicker" id="guideKicker">Welcome to The Brew Theory</div><h3 class="serif" id="guideTitle">Your coffee companion</h3><p id="guideMessage">Explore the café at your own pace. I'm here whenever you need me.</p><nav class="guide-actions" aria-label="Café sections"><a href="#brew-lab">Discover the Pour-Over Lab ↗</a><a href="#flavor-alchemy">Explore the Flavor Matrix ↗</a><a href="#menu">See the artisan menu ↗</a><a href="#atmosphere">Find your atmosphere ↗</a><a href="#story">Our coffee story ↗</a></nav></div>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.1/examples/jsm/"}}</script>
 <script type="module">
