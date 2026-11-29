@@ -1890,6 +1890,39 @@
 @media(max-width:640px){.menu-tools{justify-content:center}.menu-search{width:100%}.alchemy-section .xy-pad{max-width:320px}.card-perspective{height:440px}}
 @media(prefers-reduced-motion:reduce){.xy-pad::before{animation:none}}
 
+
+/* 2026 editorial menu refinement */
+#menu{background:linear-gradient(180deg,#17100d 0%,#25170f 40%,#100b09 100%);overflow:hidden}
+#menu:before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at 85% 12%,rgba(201,125,56,.15),transparent 36%)}
+#menu .section-head{max-width:760px;margin-bottom:36px}
+#menu .section-title{font-size:clamp(3.2rem,7vw,6rem);letter-spacing:-.045em}
+#menu .section-desc{font-size:1rem;max-width:510px;margin:auto}
+#menu .menu-filters{justify-content:flex-start;gap:8px;margin-bottom:22px}
+#menu .menu-filters button{background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.13);padding:11px 17px}
+#menu .menu-filters button.active{background:#e7ae65;color:#1a100b;border-color:#e7ae65;box-shadow:none}
+#menu .menu-tools{display:flex;justify-content:space-between;align-items:center;gap:18px;margin-bottom:28px;flex-wrap:wrap}
+#menu .menu-search{background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.16);border-radius:12px;min-height:48px;max-width:420px;width:100%;padding:12px 18px;color:#f5efe6}
+#menu .menu-search:focus{outline:2px solid #d8a05c;outline-offset:2px}
+#menu .menu-count{color:#c7a88c;font-size:.77rem;letter-spacing:.09em;text-transform:uppercase}
+#menu .menu-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+#menu .card-perspective{height:470px;perspective:1200px}
+#menu .card-face{background:#241914;border:1px solid rgba(240,203,159,.18);border-radius:18px;box-shadow:0 12px 38px rgba(0,0,0,.18)}
+#menu .card-art{height:235px;flex-shrink:0;background:#3a2519}
+#menu .menu-photo{filter:saturate(.8) contrast(1.04);object-fit:cover;object-position:center}
+#menu .card-perspective:hover .menu-photo{transform:scale(1.035);filter:saturate(.94)}
+#menu .card-body{padding:20px 22px 22px}
+#menu .card-title{font-family:var(--font-display);font-size:1.4rem;letter-spacing:-.02em}
+#menu .card-origin{font-size:.69rem;color:#dda66b;margin-top:5px}
+#menu .card-desc{font-size:.85rem;line-height:1.55;color:#cfc2b5;margin-top:10px;-webkit-line-clamp:2}
+#menu .card-foot{padding-top:14px;border-color:rgba(255,255,255,.1)}
+#menu .card-price{font-family:var(--font-body);font-weight:700;color:#f3c88b;font-size:1.25rem}
+#menu .add-tray-btn{background:#e4ad68;color:#24140d;border:0;padding:10px 17px;font-family:var(--font-body);font-weight:700;font-size:.79rem}
+#menu .add-tray-btn:hover{background:#f3c88b;color:#24140d}
+#menu .card-cat-badge{background:rgba(20,12,8,.78);border:1px solid rgba(255,255,255,.2);color:#fff4e4}
+#menu .flip-trigger{background:rgba(20,12,8,.78);border-color:rgba(255,255,255,.2);color:#fff}
+#menu .card-back{background:#2b1d15}
+@media(max-width:1000px){#menu .menu-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){#menu .menu-grid{grid-template-columns:1fr}#menu .card-perspective{height:460px}#menu .card-art{height:230px}#menu .menu-filters{overflow-x:auto;flex-wrap:nowrap;justify-content:flex-start;padding-bottom:8px}#menu .menu-filters button{white-space:nowrap}#menu .section-title{font-size:3.4rem}}
 </style>
 <style>
 #genieFollower,.barista-companion{display:none!important}
@@ -2228,9 +2261,9 @@
   <section class="band menu-section" id="menu">
     <div class="container">
       <div class="section-head reveal">
-        <div class="eyebrow">Curated Tasting List</div>
-        <h2 class="section-title">The Artisan <em>Menu</em></h2>
-        <p class="section-desc">Flip any card to inspect bean provenance, flavor telemetry, and allergen details. Add favorites straight to your tray.</p>
+        <div class="eyebrow">THE BREW THEORY / KITCHEN & BAR</div>
+        <h2 class="section-title">Made for <em>the moment.</em></h2>
+        <p class="section-desc">Thoughtful pours, warm bakes, and a little something for every kind of afternoon. Tap Details for ingredients and dietary notes.</p>
       </div>
 
       <div class="menu-filters reveal" id="menuFilters">
@@ -2241,7 +2274,7 @@
         <button class="pill-choice" data-cat="pastry">Bakery</button>
       </div>
 
-      <div class="menu-tools"><input class="menu-search" id="menuSearch" placeholder="Search coffee, tea, pastries…" aria-label="Search menu"><span class="menu-count" id="menuCount">Explore our collection</span></div><div class="menu-grid" id="menuGrid"></div>
+      <div class="menu-tools"><input class="menu-search" id="menuSearch" placeholder="Search coffee, tea, pastries…" aria-label="Search menu"><span class="menu-count" id="menuCount">Fresh from the bar</span></div><div class="menu-grid" id="menuGrid"></div>
     </div>
   </section>
 
@@ -2450,11 +2483,11 @@
         <span class="mono" style="font-size:0.8rem; color:var(--cream-70);">Order Subtotal</span>
         <span class="mono" style="font-size:1.35rem; font-weight:600; color:var(--gold);" id="traySubtotal">₹0</span>
       </div>
-      <button class="btn-primary" id="checkoutBtn" style="width:100%; justify-content:center;">Proceed to Demo Checkout</button>
+      <button class="btn-primary" id="checkoutBtn" style="width:100%; justify-content:center;">Proceed to checkout</button>
     </div>
   </aside>
 
-  <div class="pay-backdrop" id="payBackdrop" role="dialog" aria-modal="true" aria-label="Demo payment checkout"><div class="pay-modal"><button class="pay-close" id="payClose" aria-label="Close payment">✕</button><div id="payForm"><span class="mono" style="font-size:.7rem;color:#a45c31">THE BREW THEORY / DEMO CHECKOUT</span><h2>One last sip.</h2><p>This is a simulated payment experience for a student project.</p><h2 id="payAmount" style="margin-top:14px">₹0</h2><div class="pay-methods"><button class="selected" data-paymethod="upi">UPI ID</button><button data-paymethod="qr">QR Demo</button></div><div id="upiField"><label for="demoUpi" style="font-size:.8rem">Sample UPI ID</label><input id="demoUpi" class="pay-input" placeholder="demo@upi" autocomplete="off"></div><div id="demoQR" hidden><div class="pay-qr"><svg viewBox="0 0 120 120" aria-label="Decorative demo QR pattern"><rect width="120" height="120" fill="white"/><g fill="#27170e"><path d="M8 8h32v32H8zm72 0h32v32H80zM8 80h32v32H8z"/><path d="M50 10h10v20H50zm15 0h10v10H65zM50 40h20v10H50zm30 10h30v10H80zM50 65h10v35H50zm15 0h15v10H65zm20 5h10v25H85zm15 0h10v10h-10zM65 90h15v20H65zm25 15h20v8H90z"/></g><g fill="white"><path d="M15 15h18v18H15zm72 0h18v18H87zM15 87h18v18H15z"/></g><g fill="#27170e"><path d="M20 20h8v8h-8zm72 0h8v8h-8zM20 92h8v8h-8z"/></g></svg></div><p style="text-align:center">Illustration only — not a scannable payment code</p></div><p id="payError" style="color:#a52e22;min-height:20px"></p><button class="pay-action" id="payConfirm">Simulate successful payment →</button><p class="pay-disclaimer">DEMO ONLY · No real UPI transaction, payment processing, or personal data collection.</p></div><div id="paySuccess" class="pay-success" hidden><div style="font-size:3rem">✓</div><strong>Order confirmed!</strong><p>Your demo order <b id="demoOrderId"></b> has been placed.</p><p style="margin-top:12px">No money was charged.</p><button class="pay-action" style="margin-top:24px" onclick="document.getElementById('payBackdrop').classList.remove('open')">Back to the café</button></div></div></div>
+  <div class="pay-backdrop" id="payBackdrop" role="dialog" aria-modal="true" aria-label="Checkout"><div class="pay-modal"><button class="pay-close" id="payClose" aria-label="Close payment">✕</button><div id="payForm"><span class="mono" style="font-size:.7rem;color:#a45c31">THE BREW THEORY / CHECKOUT</span><h2>One last sip.</h2><p>Review your order and choose a payment method.</p><h2 id="payAmount" style="margin-top:14px">₹0</h2><div class="pay-methods"><button class="selected" data-paymethod="upi">UPI ID</button><button data-paymethod="qr">QR code</button></div><div id="upiField"><label for="demoUpi" style="font-size:.8rem">UPI ID</label><input id="demoUpi" class="pay-input" placeholder="name@bank" autocomplete="off"></div><div id="demoQR" hidden><div class="pay-qr"><svg viewBox="0 0 120 120" aria-label="Non-scannable QR illustration"><rect width="120" height="120" fill="white"/><g fill="#27170e"><path d="M8 8h32v32H8zm72 0h32v32H80zM8 80h32v32H8z"/><path d="M50 10h10v20H50zm15 0h10v10H65zM50 40h20v10H50zm30 10h30v10H80zM50 65h10v35H50zm15 0h15v10H65zm20 5h10v25H85zm15 0h10v10h-10zM65 90h15v20H65zm25 15h20v8H90z"/></g><g fill="white"><path d="M15 15h18v18H15zm72 0h18v18H87zM15 87h18v18H15z"/></g><g fill="#27170e"><path d="M20 20h8v8h-8zm72 0h8v8h-8zM20 92h8v8h-8z"/></g></svg></div><p style="text-align:center">Preview only · This code cannot receive payments</p></div><p id="payError" style="color:#a52e22;min-height:20px"></p><button class="pay-action" id="payConfirm">Place order →</button><p class="pay-disclaimer">Checkout preview · No payment is processed or collected. Please do not enter real payment credentials.</p></div><div id="paySuccess" class="pay-success" hidden><div style="font-size:3rem">✓</div><strong>Order request saved</strong><p>Order reference <b id="demoOrderId"></b> is ready.</p><p style="margin-top:12px">Your order has been recorded locally. No payment was collected.</p><button class="pay-action" style="margin-top:24px" onclick="document.getElementById('payBackdrop').classList.remove('open')">Back to the café</button></div></div></div>
 <div class="toast" id="toast">Added to your tasting tray</div>
 
   <script>
@@ -2467,8 +2500,8 @@
         name: 'Ethiopian Yirgacheffe',
         category: 'coffee',
         origin: 'Gedeb Highlands · 2,100m',
-        price: 280,
-        description: 'Washed heirloom varietals with delicate jasmine aromatics, bergamot, and sparkling Meyer lemon clarity.',
+        price: 189,
+        description: 'Light, floral filter coffee with a bright citrus finish.',
         notes: 'Light Roast · V60 Hand Pour · Clean Finish',
         allergens: [],
         vegan: true, nutFree: true, glutenFree: true,
@@ -2480,8 +2513,8 @@
         name: 'Colombian Huila Reserve',
         category: 'coffee',
         origin: 'Huila Valley · 1,750m',
-        price: 220,
-        description: 'Silky chocolate-praline body balanced with roasted hazelnut sweetness and red cherry acidity.',
+        price: 169,
+        description: 'Smooth espresso with chocolate notes and a gently fruity finish.',
         notes: 'Medium Roast · Double Espresso · Balanced',
         allergens: [],
         vegan: true, nutFree: true, glutenFree: true,
@@ -2493,8 +2526,8 @@
         name: 'Monsooned Malabar',
         category: 'coffee',
         origin: 'Malabar Coast · Heritage Lot',
-        price: 250,
-        description: 'Velvety, low-acidity coastal beans cured in sea breeze. Rich notes of dark cacao, cedar, and warm spice.',
+        price: 179,
+        description: 'A rich, mellow cup with cocoa notes and a soft finish.',
         notes: 'Medium-Dark Roast · Bold & Syrupy',
         allergens: [],
         vegan: true, nutFree: true, glutenFree: true,
@@ -2506,8 +2539,8 @@
         name: 'Yuzu Cold Brew Tonic',
         category: 'specialty',
         origin: '24-Hour Slow Steep',
-        price: 270,
-        description: 'Single-origin cold brew layered over botanical quinine tonic, crystal ice, and charred citrus peel.',
+        price: 199,
+        description: 'Cold brew, sparkling tonic, citrus and plenty of ice.',
         notes: 'Effervescent · Crisp & Energizing',
         allergens: [],
         vegan: true, nutFree: true, glutenFree: true,
@@ -2519,8 +2552,8 @@
         name: 'Rose Cardamom Latte',
         category: 'specialty',
         origin: 'House Botanical Infusion',
-        price: 310,
-        description: 'Velvety micro-foamed oat milk infused with crushed green cardamom, Damascus rose reduction, and double espresso.',
+        price: 219,
+        description: 'Espresso, oat milk, fragrant rose and a hint of cardamom.',
         notes: 'Bestselling Signature · Silky & Fragrant',
         allergens: ['oats'],
         vegan: true, nutFree: true, glutenFree: true,
@@ -2532,8 +2565,8 @@
         name: 'Ceremonial Uji Matcha',
         category: 'specialty',
         origin: 'Uji, Kyoto · First Harvest',
-        price: 300,
-        description: 'Stone-milled shade-grown matcha whisked with bamboo chasen into silky steamed oat milk.',
+        price: 229,
+        description: 'Earthy matcha whisked with creamy oat milk.',
         notes: 'Calm Alertness · L-Theanine Rich',
         allergens: ['oats'],
         vegan: true, nutFree: true, glutenFree: true,
@@ -2545,8 +2578,8 @@
         name: 'Darjeeling First Flush',
         category: 'tea',
         origin: 'Single-Estate Spring Pick',
-        price: 210,
-        description: 'Pale amber infusion prized for its muscatel grape aroma and lingering spring orchard bouquet.',
+        price: 149,
+        description: 'Delicate whole-leaf tea with a light floral aroma.',
         notes: 'Whole-Leaf Steep · Zero Bitterness',
         allergens: [],
         vegan: true, nutFree: true, glutenFree: true,
@@ -2558,8 +2591,8 @@
         name: 'Artisan Masala Chai',
         category: 'tea',
         origin: 'Whole-Spice Decoction',
-        price: 150,
-        description: 'Freshly bruised ginger, Ceylon cinnamon, green cardamom, and Assam black tea simmered slow.',
+        price: 99,
+        description: 'Classic milk chai simmered with ginger and whole spices.',
         notes: 'Warming · Traditional Clay Cup',
         allergens: ['dairy'],
         vegan: false, nutFree: true, glutenFree: true,
@@ -2571,8 +2604,8 @@
         name: '72-Layer Butter Croissant',
         category: 'pastry',
         origin: 'French Cultured Butter',
-        price: 180,
-        description: 'Shatteringly crisp honeycomb crust giving way to a feather-light, warm buttered crumb.',
+        price: 139,
+        description: 'Flaky, buttery croissant, baked until golden.',
         notes: 'Baked Fresh Every Hour',
         allergens: ['wheat', 'dairy', 'eggs'],
         vegan: false, nutFree: true, glutenFree: false,
@@ -2583,8 +2616,8 @@
         name: 'Toasted Walnut Banana Loaf',
         category: 'pastry',
         origin: 'Maple & Spelt Flour',
-        price: 170,
-        description: 'Caramelized ripe banana bread studded with toasted walnuts, roasted espresso glaze, and sea salt.',
+        price: 129,
+        description: 'Moist banana loaf with toasted walnuts, served warm.',
         notes: 'Plant-Based · Served Warm',
         allergens: ['nuts', 'wheat'],
         vegan: true, nutFree: false, glutenFree: false,
@@ -2595,8 +2628,8 @@
         name: '70% Dark Espresso Brownie',
         category: 'pastry',
         origin: 'Single-Estate Cacao',
-        price: 195,
-        description: 'Dense, glossy dark chocolate brownie dusted with flaky Maldon salt and espresso nibs.',
+        price: 149,
+        description: 'Fudgy dark chocolate brownie with a touch of espresso.',
         notes: 'Gluten-Free · Deep Cocoa Finish',
         allergens: ['dairy', 'eggs'],
         vegan: false, nutFree: true, glutenFree: true,
@@ -3076,7 +3109,7 @@
       }
     }
 
-    const PHOTO_IDS = {"ethiopian-yirgacheffe": "photo-1442512595331-e89e73853f31", "colombian-supremo": "photo-1511920170033-f8396924c348", "monsooned-malabar": "photo-1495474472287-4d71bcdd2085", "cold-brew-tonic": "photo-1461023058943-07fcbe16d735", "rose-cardamom-latte": "photo-1570968915860-54d5c301fa9f", "matcha-oat-latte": "photo-1515823064-d6e0c04616a7", "darjeeling-first-flush": "photo-1544787219-7f47ccb76574", "spiced-kulhar-chai": "photo-1571934811356-5cc061b6821f", "butter-croissant": "photo-1555507036-ab1f4038808a", "vegan-banana-loaf": "photo-1578985545062-69928b1d9587", "gf-dark-brownie": "photo-1606313564200-e75d5e30476c"};
+    const PHOTO_IDS = {"ethiopian-yirgacheffe": "photo-1442512595331-e89e73853f31", "colombian-supremo": "photo-1511920170033-f8396924c348", "monsooned-malabar": "photo-1495474472287-4d71bcdd2085", "cold-brew-tonic": "photo-1461023058943-07fcbe16d735", "rose-cardamom-latte": "photo-1570968915860-54d5c301fa9f", "matcha-oat-latte": "photo-1515823064-d6e0c04616a7", "darjeeling-first-flush": "photo-1544787219-7f47ccb76574", "spiced-kulhar-chai": "photo-1571934811356-5cc061b6821f", "butter-croissant": "photo-1555507036-ab1f4038808a", "vegan-banana-loaf": "photo-1605286978633-2dec93ff88a2", "gf-dark-brownie": "photo-1606313564200-e75d5e30476c"};
     const menuGrid = document.getElementById('menuGrid');
     let activeMenuCategory = 'all';
     function renderMenu(filter = activeMenuCategory) {
@@ -3092,7 +3125,7 @@
               <div class="card-art">
                 <span class="card-cat-badge">${item.category}</span>
                 <img class="menu-photo" src="https://images.unsplash.com/${PHOTO_IDS[item.id]}?auto=format&fit=crop&w=850&q=85" loading="lazy" alt="${item.name}" onerror="this.onerror=null;this.src='assets/espresso.png'">
-                <button class="flip-trigger" aria-label="Flip card for tasting notes" onclick="toggleFlip('${item.id}')">
+                <button class="flip-trigger" aria-label="View ingredients and dietary notes" onclick="toggleFlip('${item.id}')">
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
                 </button>
               </div>
@@ -3102,7 +3135,7 @@
                 <p class="card-desc">${item.description}</p>
                 <div class="card-foot">
                   <span class="card-price">₹${item.price}</span>
-                  <button class="add-tray-btn" onclick="addToTray('${item.id}')">+ Add to Tray</button>
+                  <button class="add-tray-btn" onclick="addToTray('${item.id}')">+ Add +</button>
                 </div>
               </div>
             </div>
@@ -3110,7 +3143,7 @@
             <!-- BACK -->
             <div class="card-face card-back">
               <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
-                <span class="mono" style="font-size:0.7rem; color:var(--gold); letter-spacing:0.12em; text-transform:uppercase;">Sensory Spec</span>
+                <span class="mono" style="font-size:0.7rem; color:var(--gold); letter-spacing:0.12em; text-transform:uppercase;">THE DETAILS</span>
                 <button class="flip-trigger" style="position:static;" aria-label="Flip back" onclick="toggleFlip('${item.id}')">✕</button>
               </div>
               <h4 class="serif" style="font-size:1.3rem; margin-bottom:6px;">${item.name}</h4>
@@ -3129,18 +3162,18 @@
                 <div class="mono" style="font-size:0.68rem; color:var(--cream-45); margin-bottom:8px; text-transform:uppercase;">Allergens</div>
                 <div style="display:flex; flex-wrap:wrap; gap:6px;">
                   ${item.allergens.length === 0
-                    ? '<span class="diet-badge">Zero Known Allergens</span>'
+                    ? '<span class="diet-badge">No listed allergens</span>'
                     : item.allergens.map(a => `<span class="allergen-badge">${a}</span>`).join('')}
                 </div>
               </div>
 
               <button class="btn-primary" style="margin-top:auto; justify-content:center; padding:12px;" onclick="addToTray('${item.id}')">
-                Add to Tray · ₹${item.price}
+                Add + · ₹${item.price}
               </button>
             </div>
           </div>
         </div>
-      `).join('') : `<div style="grid-column:1/-1;text-align:center;padding:60px 10px;color:#d5b38c">No matches found. Try another search.</div>`;
+      `).join('') : `<div style="grid-column:1/-1;text-align:center;padding:60px 10px;color:#d5b38c">Nothing matches that search. Try a different name or category.</div>`;
     }
 
     window.toggleFlip = (id) => {
@@ -3264,7 +3297,7 @@
     document.getElementById('payConfirm').addEventListener('click',()=>{
       const method=document.querySelector('[data-paymethod].selected').dataset.paymethod;
       const upi=document.getElementById('demoUpi').value.trim();
-      if(method==='upi' && !/^[\w.\-]{2,}@[\w.\-]{2,}$/.test(upi)) return document.getElementById('payError').textContent='Enter a sample UPI ID such as demo@upi';
+      if(method==='upi' && !/^[\w.\-]{2,}@[\w.\-]{2,}$/.test(upi)) return document.getElementById('payError').textContent='Enter a UPI ID in the format name@bank';
       document.getElementById('payError').textContent='';
       document.getElementById('demoOrderId').textContent='BT-'+Math.floor(10000+Math.random()*90000);
       document.getElementById('payForm').hidden=true;document.getElementById('paySuccess').hidden=false;
