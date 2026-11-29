@@ -1862,6 +1862,23 @@
 .genie-art .genie-frame-active{opacity:1}
 .genie-follower .genie-halo{inset:24% 12% 10%;opacity:.65}
 @media(prefers-reduced-motion:reduce){.genie-art,.genie-art .genie-frame,.genie-follower{transition:none!important}}
+
+/* Calm, fixed-position interactive guide: no pointer chasing */
+#barista3dFollower{position:fixed!important;left:auto!important;top:auto!important;right:clamp(12px,4vw,55px)!important;bottom:clamp(16px,5vh,55px)!important;width:clamp(100px,13vw,170px)!important;height:clamp(145px,18vw,240px)!important;transform:none!important;transition:width .65s cubic-bezier(.2,.8,.2,1),height .65s cubic-bezier(.2,.8,.2,1),right .65s,bottom .65s,opacity .35s!important;opacity:1;filter:drop-shadow(0 12px 24px rgba(0,0,0,.48));}
+#barista3dFollower.guide-home{right:clamp(3%,12vw,18%)!important;bottom:clamp(40px,9vh,110px)!important;width:clamp(190px,27vw,380px)!important;height:clamp(260px,40vw,520px)!important;}
+#barista3dFollower.guide-open{filter:drop-shadow(0 0 23px rgba(234,185,104,.35)) drop-shadow(0 14px 24px rgba(0,0,0,.5));}
+#barista3dButton{border-radius:50%;outline-offset:5px;}
+#barista3dButton:focus-visible{outline:2px solid #eab968;}
+#barista3dPanel{max-height:min(72vh,490px);overflow:auto;bottom:clamp(170px,24vh,260px);right:clamp(12px,4vw,55px);z-index:117;backdrop-filter:blur(20px);}
+#barista3dPanel .guide-actions{display:grid;gap:8px;margin-top:15px}
+#barista3dPanel .guide-actions a{display:block;background:#3a241a;border:1px solid #6c4930;border-radius:11px;padding:10px 12px;text-decoration:none;color:#f4d19d}
+#barista3dPanel .guide-actions a:hover,#barista3dPanel .guide-actions a:focus-visible{background:#5a3520}
+#barista3dPanel .guide-kicker{font:500 .65rem var(--font-mono);letter-spacing:.15em;color:#eab968;text-transform:uppercase}
+#barista3dPanel p{color:#e2cdb9;font-size:.9rem;margin-top:9px}
+.guide-hint{position:absolute;bottom:0;left:50%;transform:translateX(-50%);white-space:nowrap;font:500 .58rem var(--font-mono);letter-spacing:.13em;color:#f5d19c;background:#1a100cd9;border:1px solid #dca45f66;padding:7px 10px;border-radius:99px;pointer-events:none;transition:opacity .3s}
+#barista3dFollower.guide-home .guide-hint{bottom:3%}
+@media(max-width:760px){#barista3dFollower.guide-home{right:0!important;bottom:14px!important;width:145px!important;height:205px!important;opacity:.92}#barista3dPanel{bottom:175px;right:12px}#barista3dFollower:not(.guide-home){width:94px!important;height:130px!important;right:8px!important;bottom:8px!important}}
+@media(prefers-reduced-motion:reduce){#barista3dFollower{transition:none!important}}
 </style>
 <style>
 #genieFollower,.barista-companion{display:none!important}
@@ -3461,68 +3478,60 @@
  const labels=[['brew-lab','Time to experiment with the perfect pour!'],['flavor-alchemy','Find a flavor that matches your mood.'],['menu','Let me show you the good stuff.'],['atmosphere','Pick your perfect café corner.'],['story','Every cup has a story.']];
  if('IntersectionObserver'in window){const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting)document.getElementById('genieMessage').textContent=labels.find(p=>p[0]===e.target.id)?.[1]||'Welcome!'}),{threshold:.2});labels.forEach(([id])=>{const el=document.getElementById(id);if(el)observer.observe(el)})}
 })();
-</script><div id="barista3dFollower" aria-label="3D floating barista"><canvas id="barista3dCanvas"></canvas><button id="barista3dButton" aria-label="Meet the barista"></button></div><div id="barista3dPanel" hidden><button id="barista3dClose" style="float:right">✕</button><h3 class="serif">Your coffee companion</h3><p>I'm here to show you around The Brew Theory.</p><p><a href="#brew-lab">Explore the Pour Lab ↗</a></p><p><a href="#menu">Discover the menu ↗</a></p></div><script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.1/examples/jsm/"}}</script><script type="module">
+</script><div id="barista3dFollower" class="guide-home" aria-label="Interactive 3D café guide"><canvas id="barista3dCanvas" aria-hidden="true"></canvas><button id="barista3dButton" aria-label="Open café guide" aria-expanded="false" aria-controls="barista3dPanel"></button><span class="guide-hint" aria-hidden="true">MEET YOUR GUIDE ✦</span></div>
+<div id="barista3dPanel" hidden role="dialog" aria-label="Café guide"><button id="barista3dClose" aria-label="Close café guide" style="float:right;font-size:1.15rem;color:#eab968;padding:3px 8px">✕</button><div class="guide-kicker" id="guideKicker">Welcome to The Brew Theory</div><h3 class="serif" id="guideTitle">Your coffee companion</h3><p id="guideMessage">Explore the café at your own pace. I'm here whenever you need me.</p><nav class="guide-actions" aria-label="Café sections"><a href="#brew-lab">Discover the Pour-Over Lab ↗</a><a href="#flavor-alchemy">Explore the Flavor Matrix ↗</a><a href="#menu">See the artisan menu ↗</a><a href="#atmosphere">Find your atmosphere ↗</a><a href="#story">Our coffee story ↗</a></nav></div>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.1/examples/jsm/"}}</script>
+<script type="module">
 import * as THREE from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
-const holder=document.getElementById('barista3dFollower'),canvas=document.getElementById('barista3dCanvas');
+const holder=document.getElementById('barista3dFollower');
+const canvas=document.getElementById('barista3dCanvas');
+const button=document.getElementById('barista3dButton');
+const panel=document.getElementById('barista3dPanel');
+const reduced=matchMedia('(prefers-reduced-motion: reduce)');
 const renderer=new THREE.WebGLRenderer({canvas,alpha:true,antialias:true,powerPreference:'low-power'});
-renderer.setPixelRatio(Math.min(devicePixelRatio,1.25));renderer.outputColorSpace=THREE.SRGBColorSpace;
-const scene=new THREE.Scene(),camera=new THREE.PerspectiveCamera(34,180/245,.1,100);camera.position.set(0,0,4.8);camera.lookAt(0,0,0);
-scene.add(new THREE.HemisphereLight(0xffe4c2,0x54301d,2.6));const key=new THREE.DirectionalLight(0xffe5bb,2.5);key.position.set(-3,6,5);scene.add(key);
-let model=null, blinkTargets=[], blinkClock=0, nextBlink=2.4, blinkActive=false, gestureTime=0, gestureKind=0;
-const ease=(a,b,t)=>a+(b-a)*t;
+renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.5));
+renderer.outputColorSpace=THREE.SRGBColorSpace;
+const scene=new THREE.Scene();
+const camera=new THREE.PerspectiveCamera(34,1,.1,100);
+scene.add(new THREE.HemisphereLight(0xffe4c2,0x54301d,2.3));
+const light=new THREE.DirectionalLight(0xffe5bb,2.3);light.position.set(-3,6,5);scene.add(light);
+let pivot=null,blinkTargets=[],last=performance.now(),gestureUntil=0,home=true,activeSection='top',lastGesture=performance.now();
+const sections={top:['Welcome to The Brew Theory','Every cup has a story. Scroll to explore our coffee experiments.'], 'brew-lab':['The Pour-Over Lab','Try changing the origin, grind, and water temperature to explore extraction.'],'flavor-alchemy':['Flavor Matrix','Move the flavor orb to discover coffee and pastry pairings.'],menu:['Artisan Menu','Explore our coffees, teas, and pastries. Flip a card to see the details.'],atmosphere:['Atmosphere Studio','Discover our café zones and mix a little ambient sound.'],story:['Our Craft','Learn about the ideas behind our small-batch coffee philosophy.']};
+function setSection(id){if(!sections[id]||id===activeSection)return;activeSection=id;document.getElementById('guideKicker').textContent=id==='top'?'Welcome to The Brew Theory':'Now exploring';document.getElementById('guideTitle').textContent=sections[id][0];document.getElementById('guideMessage').textContent=sections[id][1];}
+function resize(){const w=holder.clientWidth,h=holder.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();}
+function setHome(){const hero=document.getElementById('top');const threshold=hero?Math.max(150,hero.offsetHeight*.45):350;const next=scrollY<threshold;if(home!==next){home=next;holder.classList.toggle('guide-home',home);requestAnimationFrame(resize);}const centers=Object.keys(sections).map(id=>({id,el:document.getElementById(id)})).filter(v=>v.el);let best='top',distance=Infinity;for(const {id,el} of centers){const d=Math.abs(el.getBoundingClientRect().top-innerHeight*.3);if(d<distance){distance=d;best=id;}}setSection(best);}
+addEventListener('scroll',setHome,{passive:true});addEventListener('resize',()=>{resize();setHome()});
+function close(){panel.hidden=true;button.setAttribute('aria-expanded','false');holder.classList.remove('guide-open');}
+button.addEventListener('click',()=>{const opening=panel.hidden;panel.hidden=!opening;button.setAttribute('aria-expanded',String(opening));holder.classList.toggle('guide-open',opening);gestureUntil=performance.now()+1000;if(opening)document.getElementById('barista3dClose').focus();});
+document.getElementById('barista3dClose').addEventListener('click',()=>{close();button.focus();});
+panel.querySelectorAll('a').forEach(a=>a.addEventListener('click',close));
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!panel.hidden){close();button.focus();}});
 new GLTFLoader().load('assets/barista-3d.glb',g=>{
-  model=g.scene;
-  const bounds=new THREE.Box3().setFromObject(model);
-  const center=bounds.getCenter(new THREE.Vector3());
-  const size=bounds.getSize(new THREE.Vector3());
-  // Apply the same normalization factor to both scale and translation.
-  // Previously the mesh was translated by an unscaled center, causing camera cropping.
-  const fitScale=2.05/Math.max(size.x,size.y,size.z);
-  model.scale.setScalar(fitScale);
-  model.position.copy(center).multiplyScalar(-fitScale);
-  // Camera framing is based on actual normalized dimensions, not a guessed distance.
-  const normalizedHeight=size.y*fitScale;
-  const normalizedWidth=size.x*fitScale;
-  const halfFov=THREE.MathUtils.degToRad(camera.fov*.5);
-  const aspect=holder.clientWidth/Math.max(1,holder.clientHeight);
-  const distance=Math.max(normalizedHeight/(2*Math.tan(halfFov)),normalizedWidth/(2*Math.tan(halfFov)*aspect))*1.36;
-  camera.position.set(0,0,Math.max(distance,3.7));
-  camera.lookAt(0,0,0);
-  model.traverse(obj=>{if(obj.isMesh){obj.frustumCulled=false;const materials=Array.isArray(obj.material)?obj.material:[obj.material];materials.forEach(m=>{if(m&&m.isMeshStandardMaterial){m.metalness=0;m.roughness=Math.max(.72,m.roughness||0);m.needsUpdate=true;}})}});
-  // Detect genuine facial blendshapes if this GLB supplies them. Do not fake eyelids on a merged mesh.
-  model.traverse(obj=>{if(obj.isMesh && obj.morphTargetDictionary && obj.morphTargetInfluences){
-    Object.keys(obj.morphTargetDictionary).forEach(name=>{if(/blink|eyeclose|eyesclosed|eye_close/i.test(name)) blinkTargets.push({mesh:obj,index:obj.morphTargetDictionary[name]});});
-  }});
-  const pivot=new THREE.Group();pivot.add(model);scene.add(pivot);model=pivot;
-  if(!blinkTargets.length) console.info('This GLB has no blink blendshape; facial blinking requires a rigged/morph-target model.');
-},undefined,e=>console.warn('3D model failed to load',e));
-let x=innerWidth*.79,y=innerHeight*.55,tx=x,ty=y,lastX=x,angle=0,targetAngle=0,last=performance.now();
-addEventListener('pointermove',e=>{tx=Math.max(90,Math.min(innerWidth-90,e.clientX+105));ty=Math.max(110,Math.min(innerHeight-100,e.clientY+65));const dx=e.clientX-lastX;if(Math.abs(dx)>5)targetAngle=THREE.MathUtils.clamp(targetAngle+dx*.003,-.9,.9);lastX=e.clientX},{passive:true});
-const panel=document.getElementById('barista3dPanel');document.getElementById('barista3dButton').onclick=()=>{panel.hidden=!panel.hidden;gestureTime=1.15;gestureKind=1;};document.getElementById('barista3dClose').onclick=()=>panel.hidden=true;
-const resize=()=>{const w=holder.clientWidth,h=holder.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()};addEventListener('resize',resize);resize();
-// Friendly non-invasive gestures: tap to greet, occasional curious nod, idle breathing.
-let lastGesture=performance.now(), motionEnergy=0;
-function animate(now){requestAnimationFrame(animate);if(document.hidden)return;const dt=Math.min((now-last)/1000,.05);last=now;
-x+=(tx-x)*Math.min(1,dt*5);y+=(ty-y)*Math.min(1,dt*5);holder.style.transform=`translate3d(${x-holder.clientWidth/2}px,${y-holder.clientHeight/2}px,0)`;
-if(model){
-  const t=now*.001;
-  angle+=(targetAngle-angle)*(1-Math.exp(-3.4*dt));
-  gestureTime=Math.max(0,gestureTime-dt);
-  if(now-lastGesture>11000 && gestureTime===0){gestureTime=1.25;gestureKind=2;lastGesture=now;}
-  const g=gestureTime>0?Math.sin(Math.PI*(1-gestureTime/(gestureKind===1?1.15:1.25))):0;
-  const nod=gestureKind===1?g*.14:g*.065;
-  model.rotation.y=angle+g*(gestureKind===1?.17:-.08);
-  model.rotation.x=nod+Math.sin(t*1.1)*.012;
-  model.rotation.z=Math.sin(t*1.45)*.028+g*(gestureKind===1?-.11:.055);
-  model.position.y=Math.sin(t*1.7)*.043+g*.075;
-  const breathing=1+Math.sin(t*1.9)*.005;
-  model.scale.set(breathing,breathing,breathing);
-  // Real eyelid animation is applied only when the source GLB includes eye blendshapes.
-  blinkClock+=dt;
-  if(blinkClock>nextBlink){blinkActive=true;blinkClock=0;nextBlink=2.6+Math.random()*3.4;}
-  if(blinkActive){const blink=Math.sin(Math.min(1,blinkClock/.18)*Math.PI);blinkTargets.forEach(({mesh,index})=>mesh.morphTargetInfluences[index]=blink);if(blinkClock>=.18){blinkActive=false;blinkTargets.forEach(({mesh,index})=>mesh.morphTargetInfluences[index]=0);}}
-}
-renderer.render(scene,camera)}requestAnimationFrame(animate);
+ const character=g.scene;
+ const bounds=new THREE.Box3().setFromObject(character),center=bounds.getCenter(new THREE.Vector3()),size=bounds.getSize(new THREE.Vector3());
+ const fit=2.05/Math.max(size.x,size.y,size.z);
+ character.scale.setScalar(fit);character.position.copy(center).multiplyScalar(-fit);
+ character.traverse(o=>{if(!o.isMesh)return;o.frustumCulled=false;for(const m of (Array.isArray(o.material)?o.material:[o.material])){if(m?.isMeshStandardMaterial){m.metalness=0;m.roughness=Math.max(.72,m.roughness||0);m.needsUpdate=true;}}if(o.morphTargetDictionary&&o.morphTargetInfluences){for(const [name,index] of Object.entries(o.morphTargetDictionary)){if(/blink|eyeclose|eyesclosed|eye_close/i.test(name))blinkTargets.push({mesh:o,index});}}});
+ pivot=new THREE.Group();pivot.add(character);scene.add(pivot);
+ const halfFov=THREE.MathUtils.degToRad(camera.fov/2);const aspect=holder.clientWidth/Math.max(1,holder.clientHeight);
+ const distance=Math.max(size.y*fit/(2*Math.tan(halfFov)),size.x*fit/(2*Math.tan(halfFov)*aspect))*1.42;
+ camera.position.set(0,0,Math.max(distance,3.8));camera.lookAt(0,0,0);
+ resize();
+},undefined,err=>{console.warn('Barista GLB could not load',err);holder.querySelector('.guide-hint').textContent='OPEN CAFÉ GUIDE';});
+const observer=new ResizeObserver(resize);observer.observe(holder);resize();setHome();
+let blinkAt=performance.now()+3100,blinkStart=-1;
+function animate(now){requestAnimationFrame(animate);const dt=Math.min(.05,(now-last)/1000);last=now;if(document.hidden)return;
+ if(pivot){const t=now/1000,active=now<gestureUntil;const damping=1-Math.exp(-2.7*dt);
+  const targetYaw=active?-.18:(home?-.09:.10);pivot.rotation.y+=(targetYaw-pivot.rotation.y)*damping;
+  const nod=active?Math.sin((gestureUntil-now)/1000*Math.PI)*.10:0;
+  pivot.rotation.x+=(nod-pivot.rotation.x)*damping;
+  pivot.rotation.z=reduced.matches?0:Math.sin(t*.65)*.012;
+  pivot.position.y=reduced.matches?0:Math.sin(t*1.2)*.018;
+  if(!reduced.matches&&now-lastGesture>20000&&!active){gestureUntil=now+950;lastGesture=now;}
+  if(blinkTargets.length){if(now>blinkAt&&blinkStart<0)blinkStart=now;if(blinkStart>=0){const elapsed=now-blinkStart;const v=Math.sin(Math.PI*Math.min(1,elapsed/170));blinkTargets.forEach(({mesh,index})=>mesh.morphTargetInfluences[index]=v);if(elapsed>=170){blinkStart=-1;blinkAt=now+2600+Math.random()*3400;}}}
+ }
+ renderer.render(scene,camera);
+}requestAnimationFrame(animate);
 </script></body>
 </html>
